@@ -1,3 +1,9 @@
+> [Wiki](Home) ▸ **Gallery**
+
+Welcome to the **TopoJSON gallery**. Feel free to add links to your work! If you want to share an example and don't have your own hosting, consider putting a [gist](http://gist.github.com) on [bl.ocks](http://bl.ocks.org).
+
+## Gallery
+
 * [Area Choropleth](http://bl.ocks.org/4206573)
 * [Blocky Counties](http://bl.ocks.org/4206857)
 * [County Circles](http://bl.ocks.org/4206975)
