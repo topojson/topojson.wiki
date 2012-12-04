@@ -2,11 +2,7 @@ TopoJSON is an extension of GeoJSON that encodes topology.
 
 ## Examples
 
-* [Continuous Area Cartogram](http://prag.ma/code/d3-cartogram/) - Shawn Allen
-* [Swiss Maps](https://github.com/interactivethings/swiss-maps) - Jeremy Stucki
-* [World Map](http://bl.ocks.org/4188334) with automatic map coloring - Jason Davies
-
-### by Mike Bostock
+#### by Mike Bostock
 
 * [Area Choropleth](http://bl.ocks.org/4206573)
 * [Blocky Counties](http://bl.ocks.org/4206857)
@@ -21,3 +17,9 @@ TopoJSON is an extension of GeoJSON that encodes topology.
 * [U.S. TopoJSON](http://bl.ocks.org/4108203)
 * [U.S. TopoJSON](http://bl.ocks.org/4136647) with outer glow
 * [World Tour](http://bl.ocks.org/4183330) with animated projection transitions
+
+#### by Others
+
+* [Continuous Area Cartogram](http://prag.ma/code/d3-cartogram/) - Shawn Allen
+* [Swiss Maps](https://github.com/interactivethings/swiss-maps) - Jeremy Stucki
+* [World Map](http://bl.ocks.org/4188334) with automatic map coloring - Jason Davies
