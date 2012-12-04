@@ -1,6 +1,3 @@
-
-## Examples
-
 * [Area Choropleth](http://bl.ocks.org/4206573)
 * [Blocky Counties](http://bl.ocks.org/4206857)
 * [County Circles](http://bl.ocks.org/4206975)
