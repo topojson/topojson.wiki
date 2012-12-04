@@ -3,7 +3,7 @@
 ## Resources
 
 * [[Specification]]
-* [[Examples Gallery]]
+* [Examples Gallery](Gallery)
 * [[Command-Line Reference]]
 * [[Client API Reference]]
 * [[topojson on Stack Overflow]]
