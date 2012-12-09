@@ -1,6 +1,6 @@
-> [Wiki](https://github.com/mbostock/topojson/wiki/%5BJP%5D-Home) ▸ **仕様**
+> [Wiki](JP-Home) ▸ **仕様**
 
-[ [原文] ](https://github.com/mbostock/topojson/wiki/Specification)
+[ [原文] ](Specification)
 
 TopoJSON は GeoJSON の拡張形式です。TopoJSON は GeoJSON オブジェクトを格納するために "Topology" という新しい型を導入しました。 *topology* には `objects` マップが一つ含まれます（下例）。`objects` マップは複数のジオメトリオブジェクトを名前（下例の場合 aruba ）でインデックス付けして格納します。格納されているジオメトリオブジェクトが、ポリゴン、マルチ・ポリゴン、ジオメトリコレクションといった標準 GeoJSON オブジェクトになります。ただしジオメトリオブジェクトの座標は各オブジェトに含まれるのではなく、topology の`arcs` 配列に一括して格納されます。各 *arc* はラインストリングと同様の点の連なりです。複数の arc がまとめられることでジオメトリを作ります。Topojson には `transform` というプロパティがあります。これはデルタエンコードされた整数座標を、元の値（緯度や経度など）へ変換する方法を指定します。
 
