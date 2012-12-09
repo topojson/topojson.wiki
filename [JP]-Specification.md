@@ -1,4 +1,4 @@
-> [Wiki](https://github.com/mbostock/topojson/wiki/Home_JP) ▸ **仕様**
+> [Wiki](https://github.com/mbostock/topojson/wiki/%5BJP%5D-Home) ▸ **仕様**
 
 [ [原文] ](https://github.com/mbostock/topojson/wiki/Specification)
 
