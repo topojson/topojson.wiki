@@ -10,7 +10,7 @@
 そして、トポロジーのエンコーディングには有益な地図やデータ視覚化への応用例が多数あります。トポロジーは隣接するフィーチャーの連結性を保ったまま容易にジオメトリの単純化が行え、州境や国境の同期一貫単純化処理のようなフィーチャコレクションにも適用できます。トポロジーは、[Dorling cartograms](http://www.ncgia.ucsb.edu/projects/Cartogram_Central/types.html)  等の共有境界情報の必要な手法にも用いられています。
 
 資料
-* [仕様書](https://github.com/mbostock/topojson/wiki/Specification_JP)（日本語）
+* [仕様書](https://github.com/mbostock/topojson/wiki/[JP]-Specification)（日本語）
 * [事例集](/mbostock/topojson/wiki/Gallery)（英文）
 * [[Command-Line Reference]]
 * [[Client API Reference]]
