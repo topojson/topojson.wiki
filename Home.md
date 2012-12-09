@@ -1,4 +1,4 @@
-[ [日本語] ](/mbostock/topojson/wiki/[JP]-Home)
+[ [日本語] ](/mbostock/topojson/wiki/JP-Home)
 
 <a href="http://bl.ocks.org/4090870"><img src="/mbostock/topojson/wiki/example.png" width="960" height="500" alt="U.S. County mesh"></a>
 
