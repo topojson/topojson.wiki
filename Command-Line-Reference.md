@@ -28,6 +28,8 @@ For example, to combine `states.json` and `land.json` GeoJSON objects into a `us
 $ topojson -o topo/us.json -- geo/states.json geo/land.json
 ```
 
+The resulting topology with have `states` and `land` objects.
+
 ## Installation
 
  * [install node.js and npm](http://nodejs.org)
