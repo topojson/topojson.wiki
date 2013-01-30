@@ -30,6 +30,14 @@ $ topojson -o topo/us.json -- geo/states.json geo/land.json
 
 The resulting topology with have `states` and `land` objects, as shown in [this choropleth](http://bl.ocks.org/4060606).
 
+### Feature Properties
+
+You can preserve feature properties with the `-p` (or `--properties`) flag. To preserve multiple properties, just provide multiple `-p` arguments, like so:
+
+```
+$ topojson -o topo/us-states.json -p name -p region -- geo/us-states.json
+```
+
 ## Installation
 
  * [install node.js and npm](http://nodejs.org)
