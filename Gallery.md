@@ -12,6 +12,7 @@ Welcome to the **TopoJSON gallery**. Feel free to add links to your work! If you
 * [Fuzzy Counties](http://bl.ocks.org/4206810)
 * [Swiss Cantons](http://bl.ocks.org/4207744)
 * [Swiss Maps](https://github.com/interactivethings/swiss-maps) - Jeremy Stucki
+* [U.S. Atlas 1:1,000,000 scale](https://github.com/mbostock/us-atlas) - from the National Atlas
 * [U.S. Counties Mesh](http://bl.ocks.org/4090870)
 * [U.S. Counties TopoJSON](http://bl.ocks.org/4122298)
 * [U.S. Land TopoJSON](http://bl.ocks.org/4134057)
