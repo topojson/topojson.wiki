@@ -34,7 +34,7 @@ The resulting topology with have `states` and `land` objects, as shown in [this 
 
 ### Feature Properties
 
-You can preserve feature properties with the `-p` (or `--properties`) flag. To preserve multiple properties, just provide multiple `-p` arguments, like so:
+By default all feature properties are stripped. You can preserve feature properties with the `-p` (or `--properties`) flag. By itself `-p` preserves all properties. To preserve specific named properties, just provide multiple `-p` arguments, like so:
 
 ```
 $ topojson -o topo/us-states.json -p name -p region -- geo/us-states.json
