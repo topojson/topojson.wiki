@@ -85,4 +85,4 @@ While GeoJSON is agnostic about winding order, TopoJSON recommends that all sub-
 
 ### Features
 
-TopoJSON does not support GeoJSON features, nor feature collections. Instead, these objects are converted to their respective geometries and geometry collections. In addition, TopoJSON allows optional identifiers (`id`) and properties to be stored directly on geometry objects. This simplified representation is equivalent but can be encoded more efficiently.
+TopoJSON does not support GeoJSON features, nor feature collections. Instead, these objects are converted to their respective geometries and geometry collections. In addition, TopoJSON allows optional identifiers (`id`) and properties to be stored directly on geometry objects. This simplified representation is equivalent but can be encoded more efficiently. Null geometry objects are still expressible as geometry objects with an undefined type (rather than the object itself being null, as in GeoJSON), and thus can retain an identifier and properties.
