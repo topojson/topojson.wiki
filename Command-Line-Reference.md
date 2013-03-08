@@ -4,15 +4,21 @@ The simplest usage of `topojson` is:
 topojson -o output.json input.json
 ```
 
-This results in the GeoJSON file, input.json, be converted to a TopoJSON file, output.json.
+This converts the GeoJSON file, input.json, to a TopoJSON file, output.json.
 
-I recommend using `--` to separate the input files from the output files and options, for clarity and safety. You can list multiple input files, and they will all be combined into the single output TopoJSON file:
+You can alternatively specify shapefiles as input:
+
+```
+topojson -o output.json input.shp
+```
+
+Use `--` to separate the input files from the output files and options, for clarity and safety. If you list multiple input files, they will be combined into a single output TopoJSON file:
 
 ```
 topojson -o foobar.json -- foo.json bar.json
 ```
 
-The generated output TopoJSON file, here foobar.json, contains a single *topology* as described in the [specification](Specification). The topology contains a map of named objects; the names of the objects are inferred from the file name. So in the above example, the generated topology will look like this:
+The generated output TopoJSON file, here foobar.json, contains a *topology* as described in the [specification](Specification). The topology contains a map of named objects; the names of the objects are inferred from the file name, minus any enclosing directories and file extensions. (Be careful not to pass multiple input files with the same name in different directories!) So in the above example, the generated topology will look like this:
 
 ```json
 {
@@ -27,8 +33,6 @@ The generated output TopoJSON file, here foobar.json, contains a single *topolog
 ```
 
 Thus, `topology.objects.foo` is the converted contents of the input foo.json file, and `topology.objects.bar` is the converted contents of the input bar.json file. Note that since they are both in the same topology, they will share the same arcs, even though they came from different input files! (That is, assuming that the two input files are topologically consistent; i.e., their geometry is aligned.)
-
-If the input files are in a subdirectory, only the file name is considered; the enclosing directory names are not included in names of the topology’s objects. Be careful about passing multiple input files with the same name, as some input files will be ignored!
 
 ### Supported Input Formats
 
