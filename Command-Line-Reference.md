@@ -6,14 +6,14 @@ topojson [options] [input file …]
 
 Options:
 
-* -o, --out
-* -q, --quantization
-* -s, --simplify
-* --simplify-proportion
-* --id-property
-* --force-clockwise
-* -p, --properties
-* -e, --external-properties
+* -o, --out: output TopoJSON file name 
+* -q, --quantization: max. differentiable points in one dimension
+* --force-clockwise: force exterior rings to be clockwise, and interior rings to be counterclockwise
+* -s, --simplify: precision threshold for Visvalingam simplification, in steradians
+* --simplify-proportion: proportion of points to retain for Visvalingam simplification
+* --id-property: name of feature property to promote to geometry id
+* -p, --properties: feature properties to preserve; no name preserves all properties
+* -e, --external-properties: a CSV or TSV file with properties to join (by id) to the output features
 
 ## Input and Output
 
