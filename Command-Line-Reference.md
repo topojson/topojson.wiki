@@ -14,7 +14,7 @@ Options:
 * -p, --properties
 * -e, --external-properties
 
-### Input and Output
+## Input and Output
 
 * -o, --out
 
@@ -62,7 +62,7 @@ Thus, `topology.objects.foo` is the converted contents of the input foo.json fil
 
 TopoJSON supports [GeoJSON](http://geojson.org/), [ESRI Shapefiles](http://www.esri.com/library/whitepapers/pdfs/shapefile.pdf) (via a JavaScript [shapefile parser](https://github.com/mbostock/shapefile)) and TopoJSON as input. If your input geometry is not in one of these common formats, try using [ogr2ogr](http://www.gdal.org/ogr2ogr.html) to convert it first. See the [Let’s Make a Map](http://bost.ocks.org/mike/map/) tutorial for tips on installing ogr2ogr and GDAL.
 
-### Quantization
+## Quantization
 
 * -q, --quantization
 
@@ -82,7 +82,7 @@ In this case, the maximum error was 0.00172°, meaning that the maximum differen
 
 Quantization can cause coincident points. These coincident points will be removed, and thus the output geometry may have fewer coordinates than the input geometry. In the extreme case, such as highly-quantized small islands, the geometry objects can collapse down to a single point; these geometry objects will be output as null geometry objects with undefined type, as described in the [specification](Specification). For multipolygons, contained collapsed polygons will be removed from the multipolygon’s array.
 
-### Simplification
+## Simplification
 
 * -s, --simplify
 * --simplify-proportion
@@ -93,7 +93,7 @@ Simplification is controlled using either the `-s` (`--simplify`) argument, whic
 
 Simplification preserves topology; rather than running on each geometry object independently, only the topology’s arcs are simplified. Thus, shared borders remain shared after simplification. Note that because topology is inferred from coincident points after quantization, the behavior of simplification is dependent on the quantization factor (`-q`) as described above. If simplification behaves unexpectedly, try increasing quantization precision by a factor of ten (e.g., `-q 1e5`).
 
-### Geometry
+## Geometry
 
 * --force-clockwise
 
@@ -103,7 +103,7 @@ Some input formats do not require a winding order for polygons; TopoJSON, in con
 
 In the future, TopoJSON may include an ability to [remove extraneous antimeridian cuts](https://github.com/mbostock/topojson/issues/49), as is often seen along Antarctica. In the meantime, you may wish to remove these cuts manually.
 
-### IDs
+## IDs
 
 * --id-property
 
@@ -125,7 +125,7 @@ The `--id-property` argument can take multiple input property names to compute t
 
 (Note: it is not currently possible to generate an ID from properties whose name contains a comma, leading plus or equals sign.)
 
-### Properties
+## Properties
 
 * -p, --properties
 
