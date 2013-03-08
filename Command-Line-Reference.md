@@ -15,6 +15,8 @@ Options:
 * <i>-p, --properties</i> <font color="#777">feature properties to preserve; no name preserves all properties</font>
 * <i>-e, --external-properties</i> <font color="#777">CSV or TSV file to join properties (by id) to output features</font>
 * <i>--shapefile-encoding</i> <font color="#777">character encoding for reading shapefile properties</font>
+* <i>--longitude</i> <font color="#777">name of the longitude property for CSV or TSV geometry input</font>
+* <i>--latitude</i> <font color="#777">name of the latitude property for CSV or TSV geometry input</font>
 
 ## Input and Output
 
@@ -22,20 +24,26 @@ Options:
 
 The simplest usage of `topojson` is:
 
-```
+```bash
 topojson -o output.json input.json
 ```
 
 This converts the GeoJSON file, input.json, to a TopoJSON file, output.json. Equivalently, you can output to stdout and then redirect it to a file:
 
-```
+```bash
 topojson input.json > output.json
 ```
 
-You can alternatively specify shapefiles as input:
+You can specify shapefiles as input:
 
-```
+```bash
 topojson -o output.json input.shp
+```
+
+You can even specify [CSV](http://en.wikipedia.org/wiki/Comma-separated_values) or TSV files as input, where each row defines the properties "longitude" and "latitude", representing a point:
+
+```bash
+topojson -o output.json input.csv
 ```
 
 Use `--` to separate the input files from the output files and options, for clarity and safety. If you list multiple input files, they will be combined into a single output TopoJSON file:
@@ -62,14 +70,24 @@ Thus, `topology.objects.foo` is the converted contents of the input foo.json fil
 
 ### Supported Input Formats
 
-TopoJSON supports [GeoJSON](http://geojson.org/), [ESRI Shapefiles](http://www.esri.com/library/whitepapers/pdfs/shapefile.pdf) (via a JavaScript [shapefile parser](https://github.com/mbostock/shapefile)) and TopoJSON as input. If your input geometry is not in one of these common formats, try using [ogr2ogr](http://www.gdal.org/ogr2ogr.html) to convert it first. See the [Let’s Make a Map](http://bost.ocks.org/mike/map/) tutorial for tips on installing ogr2ogr and GDAL.
+* <i>--longitude</i> <font color="#777">name of the longitude property for CSV or TSV geometry input</font>
+* <i>--latitude</i> <font color="#777">name of the latitude property for CSV or TSV geometry input</font>
 
-Some shapefiles require reprojection before they can be converted to TopoJSON. Use ogr2ogr to reproject to [EPSG:4326](http://spatialreference.org/ref/epsg/4326/), the [World Geodetic System](http://en.wikipedia.org/wiki/World_Geodetic_System). For example:
+TopoJSON supports [GeoJSON](http://geojson.org/), [ESRI Shapefiles](http://www.esri.com/library/whitepapers/pdfs/shapefile.pdf) (via a JavaScript [shapefile parser](https://github.com/mbostock/shapefile)), CSV, TSV and TopoJSON as input. The type of input is inferred from the input file extensions:
+
+* <i>.shp</i> - ESRI shapefile
+* <i>.csv</i> - CSV
+* <i>.tsv</i> - TSV
+* <i>.json</i> - GeoJSON or TopoJSON
+
+If your input geometry is not in one of these common formats, use [ogr2ogr](http://www.gdal.org/ogr2ogr.html) to convert it first. See the [Let’s Make a Map](http://bost.ocks.org/mike/map/) tutorial for tips on installing ogr2ogr and GDAL. Likewise, shapefiles may require reprojection before they can be converted to TopoJSON. Use ogr2ogr to reproject to [EPSG:4326](http://spatialreference.org/ref/epsg/4326/), the [World Geodetic System](http://en.wikipedia.org/wiki/World_Geodetic_System). For example:
 
 ```bash
 ogr2ogr -f 'ESRI Shapefile' -t_srs EPSG:4326 input-fixed.shp input.shp
 topojson -o output.json -- input-fixed.shp
 ```
+
+For CSV or TSV geometry input, each row represents a point feature. The names of the longitude and latitude properties can be configured using the `--longitude` and `--latitude` arguments, respectively. Any remaining properties can be used as output properties via the `-p` argument, as described below.
 
 ## Quantization
 
