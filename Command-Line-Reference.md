@@ -1,44 +1,120 @@
 ## Usage
 
-Run `topojson --help` to print up-to-date usage, currently:
+The most basic usage of `topojson` has the following form:
 
 ```
-$ topojson --help
-Usage: topojson [options] [file …]
-
-Version: 0.0.16
-
-Converts the specified input shapefile, GeoJSON or TopoJSON objects to
-TopoJSON, outputting a single TopoJSON topology object. The `objects`
-property of the output topology is a map from input file name to geometry
-object.
-
-Options:
-  -o, --out              output TopoJSON file name                                                        [default: "/dev/stdout"]
-  -q, --quantization     max. differentiable points in one dimension                                      [default: 10000]
-  -s, --simplify         precision threshold for Visvalingam simplification, in steradians                [default: 0]
-  --simplify-proportion  proportion of points to retain for Visvalingam simplification                    [default: 0]
-  --id-property          name of feature property to promote to geometry id                               [default: null]
-  --force-clockwise      force exterior rings to be clockwise, and interior rings to be counterclockwise  [boolean]  [default: true]
-  -p, --properties       feature properties to preserve; no name preserves all properties                 [default: false]
-  --help                 display this helpful message                                                     [boolean]  [default: false]
+topojson -o output.json input.json
 ```
 
-For example, to combine `states.json` and `land.json` GeoJSON objects into a `us.json` TopoJSON topology:
+This results in the GeoJSON file, input.json, be converted to a TopoJSON file, output.json.
+
+I recommend using `--` to separate the input files from the output files and options, for clarity and safety. You can list multiple input files, and they will all be combined into the single output TopoJSON file:
 
 ```
-$ topojson -o topo/us.json -- geo/states.json geo/land.json
+topojson -o foobar.json -- foo.json bar.json
 ```
 
-The resulting topology with have `states` and `land` objects, as shown in [this choropleth](http://bl.ocks.org/4060606).
+The generated output TopoJSON file, here foobar.json, contains a single *topology* as described in the [specification](Specification). The topology contains a map of named objects; the names of the objects are inferred from the file name. So in the above example, the generated topology will look like this:
 
-### Feature Properties
-
-By default all feature properties are stripped. You can preserve feature properties with the `-p` (or `--properties`) flag. By itself `-p` preserves all properties. To preserve specific named properties, just provide multiple `-p` arguments, like so:
-
+```json
+{
+  "type": "Topology",
+  "transform": …,
+  "objects": {
+    "foo": …,
+    "bar": …
+  },
+  "arcs": …
+}
 ```
-$ topojson -o topo/us-states.json -p name -p region -- geo/us-states.json
+
+Thus, `topology.objects.foo` is the converted contents of the input foo.json file, and `topology.objects.bar` is the converted contents of the input bar.json file. Note that since they are both in the same topology, they will share the same arcs, even though they came from different input files! (That is, assuming that the two input files are topologically consistent; i.e., their geometry is aligned.)
+
+If the input files are in a subdirectory, only the file name is considered; the enclosing directory names are not included in names of the topology’s objects. Be careful about passing multiple input files with the same name, as some input files will be ignored!
+
+### Supported Input Formats
+
+TopoJSON supports GeoJSON, ESRI Shapefiles (via a JavaScript [shapefile parser](https://github.com/mbostock/shapefile)) and TopoJSON as input. For example, to construct a TopoJSON file from a Shapefile:
+
+```bash
+topojson -o output.json -- input.shp
 ```
+
+### Quantization
+
+Unlike GeoJSON, ESRI shapefiles, and other popular formats, TopoJSON uses quantized (fixed-point) coordinates rather than floating-point coordinates. This means that you need to tell TopoJSON how much precision to retain in the input geometry. The more precision you retain, the more accurate the encoded geometry, and the larger the file size.
+
+If you are generating a small static map in the browser, the default quantization factor is 10,000 (`-q 1e4`) is probably sufficient. This means that there are a maximum of ten thousand differentiable values along each dimension.
+
+If you are generating a large high-resolution map, or if you want to allow the user to zoom in and see greater detail, you should increase the quantization factor by at least one or two orders of magnitude: `-q 1e5` or `-q 1e6`.
+
+When you run TopoJSON on the command line, it will output the maximum error as a result of quantization in meters. For example:
+
+```text
+quantization: maximum error 191m (0.00172°)
+```
+
+In this case, the maximum error was 0.00172°, meaning that the maximum difference between any input floating-point coordinate and the corresponding quantized fixed-point output coordinate was 0.00172°. Assuming a spherical Earth of radius 6,371 kilometers, this is an error 191 meters. If you expect to display this map at a resolution higher than 200 meters per pixel, then you should increase the quantization accordingly!
+
+Quantization can cause coincident points. These coincident points will be removed, and thus the output geometry may have fewer coordinates than the input geometry. In the extreme case, such as highly-quantized small islands, the geometry objects can collapse down to a single point; these geometry objects will be output as null geometry objects with undefined type, as described in the [specification](Specification). For multipolygons, contained collapsed polygons will be removed from the multipolygon’s array.
+
+### Simplification
+
+Geometry simplification is different from quantization, but is another method of reducing the complexity of the geometry and the output file size substantially. See my tutorial on [Visvalingam simplification](http://bost.ocks.org/mike/simplify/) for an explanation of the algorithm and a demonstration.
+
+Simplification is controlled using either the `-s` (`--simplify`) argument, which specifies a threshold in [steradians](http://en.wikipedia.org/wiki/Steradian), or the `--simplify-proportion` argument, which specifies the fraction of coordinates (roughly corresponding to output file size) to retain. Use the latter if it is convenient, but specifying an explicit area threshold using `-s` may be safer assuming you know the output resolution of the map you are going to display. The `-s` threshold should be less than the per-pixel area of your map to avoid visual artifacts. Note that in the case of projections that are not equal-area, artifacts caused by over-simplification will be significantly more visible in areas of larger scale, such as near the poles when using the [Mercator projection](http://en.wikipedia.org/wiki/Mercator_projection). When in doubt, try it and see!
+
+Simplification preserves topology; rather than running on each geometry object independently, only the topology’s arcs are simplified. Thus, shared borders remain shared after simplification. Note that because topology is inferred from coincident points after quantization, the behavior of simplification is dependent on the quantization factor (`-q`) as described above. If simplification behaves unexpectedly, try increasing quantization precision by a factor of ten (e.g., `-q 1e5`).
+
+### Geometry
+
+Some input formats do not require a winding order for polygons; TopoJSON, in contrast, uses the right hand rule. Thus, by default, TopoJSON forces all polygons to be clockwise. Without this step, small input polygons with opposite winding order would cover more than one hemisphere. See [Jason Davies’ clipping demonstration](https://www.jasondavies.com/maps/clip/) for an example of such large polygons. If you wish to retain these polygons of unusual size, use the `--no-force-clockwise` argument to disable this behavior.
+
+In the future, TopoJSON may include an ability to [remove extraneous antimeridian cuts](https://github.com/mbostock/topojson/issues/49), as is often seen along Antarctica. In the meantime, you may wish to remove these cuts manually.
+
+### IDs
+
+By default, TopoJSON retains the `id` attribute of input features. If the input features do not have an ID defined, or if you wish to promote a property to the feature ID as part of the conversion to TopoJSON, use the `--id-property` argument. For example, to promote the "iso_3166_2" property to the ID:
+
+```bash
+topojson -o output.json --id-property iso_3166_2 -- input.shp
+```
+
+The `--id-property` argument can also be used to coerce input property values to numeric IDs, if desired. Prepend a `+` in front of the input property name to coerce its value to a number:
+
+```bash
+topojson -o output.json --id-property +iso_n3 -- input.shp
+```
+
+If the properties referenced by `--id-property` are null or undefined, they are omitted from the output geometry object. Thus, the generated objects may not have a defined ID if the input features did not have a property with the specified name.
+
+The `--id-property` argument can take multiple input property names to compute the ID. For example, if you want the ID be defined from either the input property "STATE" or "COUNTY", use `--id-property STATE,COUNTY`. However, if an input feature has both properties ("STATE" and "COUNTY") defined, the value of the last one ("COUNTY") wins.
+
+(Note: it is not currently possible to generate an ID from properties whose name contains a comma, leading plus or equals sign.)
+
+### Properties
+
+By default, TopoJSON removes all properties. Use the `-p` (`--properties`) argument to retain all properties instead.
+
+If you only want to retain *some* properties, pass an input property name to the `-p` argument. For example, `-p foo` will retain the property "foo". You can specify multiple properties to retain either by using multiple `-p` arguments, as in `-p foo -p bar`, or by using a comma to separate the property names, as in `-p foo,bar`. 
+
+The `-p` argument also allows you to rename properties, should you wish to convert an awkward input property name to a more usable output property name. Use the form `-p target=source` to rename an input property named "source" to the output property named "target". Renaming properties also works with multiple properties. For example, to downcase the property names "FOO" and "BAR", use `-p foo=FOO,bar=BAR`.
+
+If the properties referenced by `-p` are null or undefined, they are omitted from the output geometry object. If the output geometry object has no defined properties (that is, all properties are null or undefined), the geometry object will *not* have a properties object. Be careful dereferencing properties from geometry objects in the client, as `geometry.properties.name` will throw an error if the geometry object has no defined properties!
+
+You can use `-p` to map multiple input properties to the same output property name. For example, if you want the output property "name" to be defined from either the input property "STATE" or "COUNTY", use `-p name=STATE,name=COUNTY`. However, if an input feature has both properties ("STATE" and "COUNTY") defined, the value of the last one ("COUNTY") wins.
+
+The `-p` argument can coerce input property values to numbers, if desired. Prepend a `+` in front of the input property name to coerce its value to a number:
+
+```bash
+topojson -o output.json -p +iso_n3 -- input.shp
+```
+
+(Note: it is not currently possible to preserve properties whose name contains a comma, leading plus or equals sign.)
+
+### External Properties
+
+`-e`
 
 ## Installation
 
