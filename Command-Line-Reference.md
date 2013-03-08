@@ -32,7 +32,7 @@ The generated output TopoJSON file, here foobar.json, contains a *topology* as d
 }
 ```
 
-Thus, `topology.objects.foo` is the converted contents of the input foo.json file, and `topology.objects.bar` is the converted contents of the input bar.json file. Note that since they are both in the same topology, they will share the same arcs, even though they came from different input files! (That is, assuming that the two input files are topologically consistent; i.e., their geometry is aligned.)
+Thus, `topology.objects.foo` is the converted contents of the input foo.json file, and `topology.objects.bar` is the converted contents of the input bar.json file. Note that since they are both in the same topology, they will share the same arcs, even though they came from different input files!
 
 ### Supported Input Formats
 
@@ -69,6 +69,8 @@ Simplification is controlled using either the `-s` (`--simplify`) argument, whic
 Simplification preserves topology; rather than running on each geometry object independently, only the topology’s arcs are simplified. Thus, shared borders remain shared after simplification. Note that because topology is inferred from coincident points after quantization, the behavior of simplification is dependent on the quantization factor (`-q`) as described above. If simplification behaves unexpectedly, try increasing quantization precision by a factor of ten (e.g., `-q 1e5`).
 
 ### Geometry
+
+Input files must be topologically-consistent, in order to generate valid topological output. This means that for a shared arc between two features, the coordinates of the arc must be in exactly the same position and in the same order (or the reversed order). Spurious intermediate coordinates, or non-aligned coordinates, can prevent TopoJSON from detecting shared arcs and producing detached geometry objects.
 
 Some input formats do not require a winding order for polygons; TopoJSON, in contrast, uses the right hand rule. Thus, by default, TopoJSON forces all polygons to be clockwise. Without this step, small input polygons with opposite winding order would cover more than one hemisphere. See [Jason Davies’ clipping demonstration](https://www.jasondavies.com/maps/clip/) for an example of such large polygons. If you wish to retain these polygons of unusual size, use the `--no-force-clockwise` argument to disable this behavior.
 
