@@ -36,11 +36,7 @@ Thus, `topology.objects.foo` is the converted contents of the input foo.json fil
 
 ### Supported Input Formats
 
-TopoJSON supports GeoJSON, ESRI Shapefiles (via a JavaScript [shapefile parser](https://github.com/mbostock/shapefile)) and TopoJSON as input. For example, to construct a TopoJSON file from a Shapefile:
-
-```bash
-topojson -o output.json -- input.shp
-```
+TopoJSON supports [GeoJSON](http://geojson.org/), [ESRI Shapefiles](http://www.esri.com/library/whitepapers/pdfs/shapefile.pdf) (via a JavaScript [shapefile parser](https://github.com/mbostock/shapefile)) and TopoJSON as input. If your input geometry is not in one of these common formats, try using [ogr2ogr](http://www.gdal.org/ogr2ogr.html) to convert it first. See the [Let’s Make a Map](http://bost.ocks.org/mike/map/) tutorial for tips on installing ogr2ogr and GDAL.
 
 ### Quantization
 
