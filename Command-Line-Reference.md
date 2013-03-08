@@ -1,4 +1,4 @@
-The most basic usage of `topojson` has the following form:
+The simplest usage of `topojson` is:
 
 ```
 topojson -o output.json input.json
