@@ -1,5 +1,3 @@
-## Usage
-
 The most basic usage of `topojson` has the following form:
 
 ```
@@ -115,8 +113,3 @@ topojson -o output.json -p +iso_n3 -- input.shp
 ### External Properties
 
 `-e`
-
-## Installation
-
- * [install node.js and npm](http://nodejs.org)
- * run `npm install -g topojson` to install the `topojson` utility
