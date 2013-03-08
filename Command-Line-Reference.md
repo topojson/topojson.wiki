@@ -7,17 +7,18 @@ topojson [options] [input file …]
 Options:
 
 * <i>-o, --out</i> <font color="#777">output TopoJSON file name</font>
-* <i>-q, --quantization</i> <font color="#777">max. differentiable points in one dimension</font>
-* <i>--force-clockwise</i> <font color="#777">force exterior rings to be clockwise, and interior rings to be counterclockwise</font>
+* <i>-q, --quantization</i> <font color="#777">maximum number of differentiable points along either dimension</font>
 * <i>-s, --simplify</i> <font color="#777">precision threshold for Visvalingam simplification, in steradians</font>
 * <i>--simplify-proportion</i> <font color="#777">proportion of points to retain for Visvalingam simplification</font>
+* <i>--force-clockwise</i> <font color="#777">force clockwise exterior rings and counterclockwise interior rings</font>
 * <i>--id-property</i> <font color="#777">name of feature property to promote to geometry id</font>
 * <i>-p, --properties</i> <font color="#777">feature properties to preserve; no name preserves all properties</font>
-* <i>-e, --external-properties</i> <font color="#777">a CSV or TSV file with properties to join (by id) to the output features</font>
+* <i>-e, --external-properties</i> <font color="#777">CSV or TSV file to join properties (by id) to output features</font>
+* <i>--shapefile-encoding</i> <font color="#777">character encoding for reading shapefile properties</font>
 
 ## Input and Output
 
-* -o, --out
+* <i>-o, --out</i> <font color="#777">output TopoJSON file name</font>
 
 The simplest usage of `topojson` is:
 
@@ -72,7 +73,7 @@ topojson -o output.json -- input-fixed.shp
 
 ## Quantization
 
-* -q, --quantization
+* <i>-q, --quantization</i> <font color="#777">maximum number of differentiable points along either dimension</font>
 
 Unlike GeoJSON, ESRI shapefiles, and other popular formats, TopoJSON uses quantized (fixed-point) coordinates rather than floating-point coordinates. This means that you need to tell TopoJSON how much precision to retain in the input geometry. The more precision you retain, the more accurate the encoded geometry, and the larger the file size. (See [Josh Livni’s post](http://porcupinealley.com/2013/feb/14/topojson/) for an example of error due to over-quantization.)
 
@@ -92,8 +93,8 @@ Quantization can cause coincident points. These coincident points will be remove
 
 ## Simplification
 
-* -s, --simplify
-* --simplify-proportion
+* <i>-s, --simplify</i> <font color="#777">precision threshold for Visvalingam simplification, in steradians</font>
+* <i>--simplify-proportion</i> <font color="#777">proportion of points to retain for Visvalingam simplification</font>
 
 Geometry simplification is different from quantization, but is another method of reducing the complexity of the geometry and the output file size substantially. See my tutorial on [Visvalingam simplification](http://bost.ocks.org/mike/simplify/) for an explanation of the algorithm and a demonstration.
 
@@ -103,7 +104,7 @@ Simplification preserves topology; rather than running on each geometry object i
 
 ## Geometry
 
-* --force-clockwise
+* <i>--force-clockwise</i> <font color="#777">force clockwise exterior rings and counterclockwise interior rings</font>
 
 Input files must be topologically-consistent, in order to generate valid topological output. This means that for a shared arc between two features, the coordinates of the arc must be in exactly the same position and in the same order (or the reversed order). Spurious intermediate coordinates, or non-aligned coordinates, can prevent TopoJSON from detecting shared arcs and producing detached geometry objects.
 
@@ -111,31 +112,10 @@ Some input formats do not require a winding order for polygons; TopoJSON, in con
 
 In the future, TopoJSON may include an ability to [remove extraneous antimeridian cuts](https://github.com/mbostock/topojson/issues/49), as is often seen along Antarctica. In the meantime, you may wish to remove these cuts manually.
 
-## IDs
-
-* --id-property
-
-By default, TopoJSON retains the `id` attribute of input features. If the input features do not have an ID defined, or if you wish to promote a property to the feature ID as part of the conversion to TopoJSON, use the `--id-property` argument. For example, to promote the "iso_3166_2" property to the ID:
-
-```bash
-topojson -o output.json --id-property iso_3166_2 -- input.shp
-```
-
-The `--id-property` argument can also be used to coerce input property values to numeric IDs, if desired. Prepend a `+` in front of the input property name to coerce its value to a number:
-
-```bash
-topojson -o output.json --id-property +iso_n3 -- input.shp
-```
-
-If the properties referenced by `--id-property` are null or undefined, they are omitted from the output geometry object. Thus, the generated objects may not have a defined ID if the input features did not have a property with the specified name.
-
-The `--id-property` argument can take multiple input property names to compute the ID. For example, if you want the ID be defined from either the input property "STATE" or "COUNTY", use `--id-property STATE,COUNTY`. However, if an input feature has both properties ("STATE" and "COUNTY") defined, the value of the last one ("COUNTY") wins.
-
-(Note: it is not currently possible to generate an ID from properties whose name contains a comma, leading plus or equals sign.)
-
 ## Properties
 
-* -p, --properties
+* <i>-p, --properties</i> <font color="#777">feature properties to preserve; no name preserves all properties</font>
+* <i>--shapefile-encoding</i> <font color="#777">character encoding for reading shapefile properties</font>
 
 By default, TopoJSON removes all properties. Use the `-p` (`--properties`) argument to retain all properties instead.
 
@@ -155,9 +135,33 @@ topojson -o output.json -p +iso_n3 -- input.shp
 
 (Note: it is not currently possible to preserve properties whose name contains a comma, leading plus or equals sign.)
 
+When using shapefiles as input, note that the default encoding is [ISO 8859-1](http://en.wikipedia.org/wiki/ISO/IEC_8859-1) for legacy reasons. You can change the encoding to the more expressive [UTF-8](http://en.wikipedia.org/wiki/UTF-8) encoding by saying `--shapefile-encoding utf8`.
+
+### IDs
+
+* <i>--id-property</i> <font color="#777">name of feature property to promote to geometry id</font>
+
+By default, TopoJSON retains the `id` attribute of input features. If the input features do not have an ID defined, or if you wish to promote a property to the feature ID as part of the conversion to TopoJSON, use the `--id-property` argument. For example, to promote the "iso_3166_2" property to the ID:
+
+```bash
+topojson -o output.json --id-property iso_3166_2 -- input.shp
+```
+
+The `--id-property` argument can also be used to coerce input property values to numeric IDs, if desired. Prepend a `+` in front of the input property name to coerce its value to a number:
+
+```bash
+topojson -o output.json --id-property +iso_n3 -- input.shp
+```
+
+If the properties referenced by `--id-property` are null or undefined, they are omitted from the output geometry object. Thus, the generated objects may not have a defined ID if the input features did not have a property with the specified name.
+
+The `--id-property` argument can take multiple input property names to compute the ID. For example, if you want the ID be defined from either the input property "STATE" or "COUNTY", use `--id-property STATE,COUNTY`. However, if an input feature has both properties ("STATE" and "COUNTY") defined, the value of the last one ("COUNTY") wins.
+
+(Note: it is not currently possible to generate an ID from properties whose name contains a comma, leading plus or equals sign.)
+
 ### External Properties
 
-* -e, --external-properties
+* <i>-e, --external-properties</i> <font color="#777">CSV or TSV file to join properties (by id) to output features</font>
 
 For convenience, you can specify a CSV or TSV file to `topojson` that specifies additional properties that you want to bind to output geometry objects. For example, say you had a TSV file like this:
 
