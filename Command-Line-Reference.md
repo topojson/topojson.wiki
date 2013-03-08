@@ -63,6 +63,13 @@ Thus, `topology.objects.foo` is the converted contents of the input foo.json fil
 
 TopoJSON supports [GeoJSON](http://geojson.org/), [ESRI Shapefiles](http://www.esri.com/library/whitepapers/pdfs/shapefile.pdf) (via a JavaScript [shapefile parser](https://github.com/mbostock/shapefile)) and TopoJSON as input. If your input geometry is not in one of these common formats, try using [ogr2ogr](http://www.gdal.org/ogr2ogr.html) to convert it first. See the [Let’s Make a Map](http://bost.ocks.org/mike/map/) tutorial for tips on installing ogr2ogr and GDAL.
 
+Some shapefiles require reprojection before they can be converted to TopoJSON. Use ogr2ogr to reproject to [EPSG:4326](http://spatialreference.org/ref/epsg/4326/), the [World Geodetic System](http://en.wikipedia.org/wiki/World_Geodetic_System). For example:
+
+```bash
+ogr2ogr -f 'ESRI Shapefile' -t_srs EPSG:4326 input-fixed.shp input.shp
+topojson -o output.json -- input-fixed.shp
+```
+
 ## Quantization
 
 * -q, --quantization
