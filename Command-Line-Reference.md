@@ -151,3 +151,34 @@ topojson -o output.json -p +iso_n3 -- input.shp
 ### External Properties
 
 * -e, --external-properties
+
+For convenience, you can specify a CSV or TSV file to `topojson` that specifies additional properties that you want to bind to output geometry objects. For example, say you had a TSV file like this:
+
+```text
+id	rate
+1001	.097
+1003	.091
+1005	.134
+1007	.121
+1009	.099
+1011	.164
+1013	.167
+1015	.108
+1017	.186
+1019	.118
+1021	.099
+…
+```
+
+Using `-e`, you can map these to a numeric output property named "unemployment":
+
+```bash
+topojson \
+  -o output.json \
+  -e unemployment.tsv \
+  --id-property=+FIPS \
+  -p unemployment=+rate \
+  -- input.shp
+```
+
+Here, the input property "FIPS" is coerced to a number and used as the feature identifier. Then, the output property "unemployment" is generated from the external data file, unemployment.tsv, which defines the input property "rate". This property is also coerced to a number, which is necessary because CSV and TSV files are untyped.
