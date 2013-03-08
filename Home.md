@@ -13,6 +13,7 @@ Lastly, encoding topology has numerous useful applications for maps and visualiz
 
 * [[Specification]]
 * [Examples Gallery](/mbostock/topojson/wiki/Gallery)
+* [[Installation]]
 * [[Command-Line Reference]]
 * [[Client API Reference]]
 * [topojson on Stack Overflow](http://stackoverflow.com/questions/tagged/topojson)
