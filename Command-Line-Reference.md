@@ -6,6 +6,7 @@ topojson [options] [input file …]
 
 Options:
 
+* -o, --out
 * -q, --quantization
 * -s, --simplify
 * --simplify-proportion
