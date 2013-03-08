@@ -40,7 +40,7 @@ TopoJSON supports [GeoJSON](http://geojson.org/), [ESRI Shapefiles](http://www.e
 
 ### Quantization
 
-Unlike GeoJSON, ESRI shapefiles, and other popular formats, TopoJSON uses quantized (fixed-point) coordinates rather than floating-point coordinates. This means that you need to tell TopoJSON how much precision to retain in the input geometry. The more precision you retain, the more accurate the encoded geometry, and the larger the file size.
+Unlike GeoJSON, ESRI shapefiles, and other popular formats, TopoJSON uses quantized (fixed-point) coordinates rather than floating-point coordinates. This means that you need to tell TopoJSON how much precision to retain in the input geometry. The more precision you retain, the more accurate the encoded geometry, and the larger the file size. (See [Josh Livni’s post](http://porcupinealley.com/2013/feb/14/topojson/) for an example of error due to over-quantization.)
 
 If you are generating a small static map in the browser, the default quantization factor is 10,000 (`-q 1e4`) is probably sufficient. This means that there are a maximum of ten thousand differentiable values along each dimension.
 
