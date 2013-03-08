@@ -6,14 +6,14 @@ topojson [options] [input file …]
 
 Options:
 
-* <i><font color="#777">-o, --out</font></i> output TopoJSON file name 
-* <i><font color="#777">-q, --quantization</font></i> max. differentiable points in one dimension
-* <i><font color="#777">--force-clockwise</font></i> force exterior rings to be clockwise, and interior rings to be counterclockwise
-* <i><font color="#777">-s, --simplify</font></i> precision threshold for Visvalingam simplification, in steradians
-* <i><font color="#777">--simplify-proportion</font></i> proportion of points to retain for Visvalingam simplification
-* <i><font color="#777">--id-property</font></i> name of feature property to promote to geometry id
-* <i><font color="#777">-p, --properties</font></i> feature properties to preserve; no name preserves all properties
-* <i><font color="#777">-e, --external-properties</font></i> a CSV or TSV file with properties to join (by id) to the output features
+* <i>-o, --out</i> <font color="#777">output TopoJSON file name</font>
+* <i>-q, --quantization</i> <font color="#777">max. differentiable points in one dimension</font>
+* <i>--force-clockwise</i> <font color="#777">force exterior rings to be clockwise, and interior rings to be counterclockwise</font>
+* <i>-s, --simplify</i> <font color="#777">precision threshold for Visvalingam simplification, in steradians</font>
+* <i>--simplify-proportion</i> <font color="#777">proportion of points to retain for Visvalingam simplification</font>
+* <i>--id-property</i> <font color="#777">name of feature property to promote to geometry id</font>
+* <i>-p, --properties</i> <font color="#777">feature properties to preserve; no name preserves all properties</font>
+* <i>-e, --external-properties</i> <font color="#777">a CSV or TSV file with properties to join (by id) to the output features</font>
 
 ## Input and Output
 
