@@ -18,7 +18,7 @@ Use `--` to separate the input files from the output files and options, for clar
 topojson -o foobar.json -- foo.json bar.json
 ```
 
-The generated output TopoJSON file, here foobar.json, contains a *topology* as described in the [specification](Specification). The topology contains a map of named objects; the names of the objects are inferred from the file name, minus any enclosing directories and file extensions. (Be careful not to pass multiple input files with the same name in different directories!) So in the above example, the generated topology will look like this:
+The generated output TopoJSON file, here foobar.json, contains a *topology* as described in the [specification](Specification). The topology contains a map of named objects; the names of the objects are inferred from the file name, minus any enclosing directories and file extensions. (Be careful not to pass multiple input files with the same name in different directories!) The above foobar.json looks something like this:
 
 ```json
 {
