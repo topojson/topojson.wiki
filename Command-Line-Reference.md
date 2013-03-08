@@ -1,10 +1,34 @@
+## Usage
+
+```text
+topojson [options] [input file …]
+```
+
+Options:
+
+* -q, --quantization
+* -s, --simplify
+* --simplify-proportion
+* --id-property
+* --force-clockwise
+* -p, --properties
+* -e, --external-properties
+
+### Input and Output
+
+* -o, --out
+
 The simplest usage of `topojson` is:
 
 ```
 topojson -o output.json input.json
 ```
 
-This converts the GeoJSON file, input.json, to a TopoJSON file, output.json.
+This converts the GeoJSON file, input.json, to a TopoJSON file, output.json. Equivalently, you can output to stdout and then redirect it to a file:
+
+```
+topojson input.json > output.json
+```
 
 You can alternatively specify shapefiles as input:
 
@@ -40,6 +64,8 @@ TopoJSON supports [GeoJSON](http://geojson.org/), [ESRI Shapefiles](http://www.e
 
 ### Quantization
 
+* -q, --quantization
+
 Unlike GeoJSON, ESRI shapefiles, and other popular formats, TopoJSON uses quantized (fixed-point) coordinates rather than floating-point coordinates. This means that you need to tell TopoJSON how much precision to retain in the input geometry. The more precision you retain, the more accurate the encoded geometry, and the larger the file size. (See [Josh Livni’s post](http://porcupinealley.com/2013/feb/14/topojson/) for an example of error due to over-quantization.)
 
 If you are generating a small static map in the browser, the default quantization factor is 10,000 (`-q 1e4`) is probably sufficient. This means that there are a maximum of ten thousand differentiable values along each dimension.
@@ -58,6 +84,9 @@ Quantization can cause coincident points. These coincident points will be remove
 
 ### Simplification
 
+* -s, --simplify
+* --simplify-proportion
+
 Geometry simplification is different from quantization, but is another method of reducing the complexity of the geometry and the output file size substantially. See my tutorial on [Visvalingam simplification](http://bost.ocks.org/mike/simplify/) for an explanation of the algorithm and a demonstration.
 
 Simplification is controlled using either the `-s` (`--simplify`) argument, which specifies a threshold in [steradians](http://en.wikipedia.org/wiki/Steradian), or the `--simplify-proportion` argument, which specifies the fraction of coordinates (roughly corresponding to output file size) to retain. Use the latter if it is convenient, but specifying an explicit area threshold using `-s` may be safer assuming you know the output resolution of the map you are going to display. The `-s` threshold should be less than the per-pixel area of your map to avoid visual artifacts. Note that in the case of projections that are not equal-area, artifacts caused by over-simplification will be significantly more visible in areas of larger scale, such as near the poles when using the [Mercator projection](http://en.wikipedia.org/wiki/Mercator_projection). When in doubt, try it and see!
@@ -66,6 +95,8 @@ Simplification preserves topology; rather than running on each geometry object i
 
 ### Geometry
 
+* --force-clockwise
+
 Input files must be topologically-consistent, in order to generate valid topological output. This means that for a shared arc between two features, the coordinates of the arc must be in exactly the same position and in the same order (or the reversed order). Spurious intermediate coordinates, or non-aligned coordinates, can prevent TopoJSON from detecting shared arcs and producing detached geometry objects.
 
 Some input formats do not require a winding order for polygons; TopoJSON, in contrast, uses the right hand rule. Thus, by default, TopoJSON forces all polygons to be clockwise. Without this step, small input polygons with opposite winding order would cover more than one hemisphere. See [Jason Davies’ clipping demonstration](https://www.jasondavies.com/maps/clip/) for an example of such large polygons. If you wish to retain these polygons of unusual size, use the `--no-force-clockwise` argument to disable this behavior.
@@ -73,6 +104,8 @@ Some input formats do not require a winding order for polygons; TopoJSON, in con
 In the future, TopoJSON may include an ability to [remove extraneous antimeridian cuts](https://github.com/mbostock/topojson/issues/49), as is often seen along Antarctica. In the meantime, you may wish to remove these cuts manually.
 
 ### IDs
+
+* --id-property
 
 By default, TopoJSON retains the `id` attribute of input features. If the input features do not have an ID defined, or if you wish to promote a property to the feature ID as part of the conversion to TopoJSON, use the `--id-property` argument. For example, to promote the "iso_3166_2" property to the ID:
 
@@ -94,6 +127,8 @@ The `--id-property` argument can take multiple input property names to compute t
 
 ### Properties
 
+* -p, --properties
+
 By default, TopoJSON removes all properties. Use the `-p` (`--properties`) argument to retain all properties instead.
 
 If you only want to retain *some* properties, pass an input property name to the `-p` argument. For example, `-p foo` will retain the property "foo". You can specify multiple properties to retain either by using multiple `-p` arguments, as in `-p foo -p bar`, or by using a comma to separate the property names, as in `-p foo,bar`. 
@@ -114,4 +149,4 @@ topojson -o output.json -p +iso_n3 -- input.shp
 
 ### External Properties
 
-`-e`
+* -e, --external-properties
