@@ -155,7 +155,7 @@ topojson -o output.json -p +iso_n3 -- input.shp
 
 (Note: it is not currently possible to preserve properties whose name contains a comma, leading plus or equals sign.)
 
-When using shapefiles as input, note that the default encoding is [ISO 8859-1](http://en.wikipedia.org/wiki/ISO/IEC_8859-1) for legacy reasons. You can change the encoding to the more expressive [UTF-8](http://en.wikipedia.org/wiki/UTF-8) encoding by saying `--shapefile-encoding utf8`.
+When using shapefiles as input, the default encoding is [ISO 8859-1](http://en.wikipedia.org/wiki/ISO/IEC_8859-1) for legacy reasons. You can change the encoding to the more expressive [UTF-8](http://en.wikipedia.org/wiki/UTF-8) encoding by saying `--shapefile-encoding utf8`.
 
 ### IDs
 
