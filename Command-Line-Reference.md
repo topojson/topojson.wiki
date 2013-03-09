@@ -8,9 +8,9 @@ topojson [options] [input file …]
 
 Input files can be one or more of:
 
-* <i>.json</i> <font color="#77">GeoJSON or TopoJSON</font>
+* <i>.json</i> <font color="#777">GeoJSON or TopoJSON</font>
 * <i>.shp</i> <font color="#777">ESRI shapefile</font>
-* <i>.csv</i> <font color="#77">comma-separated values (CSV)</font>
+* <i>.csv</i> <font color="#777">comma-separated values (CSV)</font>
 * <i>.tsv</i> <font color="#777">tab-separated values (TSV)</font>
 
 Options:
