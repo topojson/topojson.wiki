@@ -1,4 +1,4 @@
-In this document, “TopoJSON” refers to the [serialization format](Specification), whereas `topojson` refers to the command-line application. `topojson` is the reference implementation for converting data to TopoJSON, but not the only implementation; for example, see Sean Gillies’ [topojson.py](http://sgillies.net/blog/1159/topojson-with-python).
+In this document, “TopoJSON” refers to the [serialization format](Specification), whereas `topojson` refers to the command-line application you can [install](Installation) via [NPM](http://nodejs.org). `topojson` is the reference implementation for converting data to TopoJSON, but not the only implementation; for example, see Sean Gillies’ [topojson.py](http://sgillies.net/blog/1159/topojson-with-python).
 
 ## Usage
 
