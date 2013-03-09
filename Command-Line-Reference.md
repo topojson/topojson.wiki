@@ -1,3 +1,5 @@
+In this document, *TopoJSON* refers to the [serialization format](Specification), whereas `topojson` refers to the command-line application. `topojson` is the reference implementation for converting data to TopoJSON, but not the only implementation; for example, see Sean Gillies’ [topojson.py](http://sgillies.net/blog/1159/topojson-with-python).
+
 ## Usage
 
 ```text
@@ -73,7 +75,7 @@ Thus, `topology.objects.foo` is the converted contents of the input foo.json fil
 * <i>--longitude</i> <font color="#777">name of the longitude property for CSV or TSV geometry input</font>
 * <i>--latitude</i> <font color="#777">name of the latitude property for CSV or TSV geometry input</font>
 
-TopoJSON supports [GeoJSON](http://geojson.org/), [ESRI Shapefiles](http://www.esri.com/library/whitepapers/pdfs/shapefile.pdf) (via a JavaScript [shapefile parser](https://github.com/mbostock/shapefile)), CSV, TSV and TopoJSON as input. The type of input is inferred from the input file extensions:
+`topojson` supports [GeoJSON](http://geojson.org/), [ESRI Shapefiles](http://www.esri.com/library/whitepapers/pdfs/shapefile.pdf) (via a JavaScript [shapefile parser](https://github.com/mbostock/shapefile)), CSV, TSV and TopoJSON as input. The type of input is inferred from the input file extensions:
 
 * <i>.shp</i> - ESRI shapefile
 * <i>.csv</i> - CSV
@@ -93,13 +95,13 @@ For CSV or TSV geometry input, each row represents a point feature. The names of
 
 * <i>-q, --quantization</i> <font color="#777">maximum number of differentiable points along either dimension</font>
 
-Unlike GeoJSON, ESRI shapefiles, and other popular formats, TopoJSON uses quantized (fixed-point) coordinates rather than floating-point coordinates. This means that you need to tell TopoJSON how much precision to retain in the input geometry. The more precision you retain, the more accurate the encoded geometry, and the larger the file size. (See [Josh Livni’s post](http://porcupinealley.com/2013/feb/14/topojson/) for an example of error due to over-quantization.)
+Unlike GeoJSON, ESRI shapefiles, and other popular formats, TopoJSON uses quantized (fixed-point) coordinates rather than floating-point coordinates. This means that you need to tell `topojson` how much precision to retain in the input geometry. The more precision you retain, the more accurate the encoded geometry, and the larger the file size. (See [Josh Livni’s post](http://porcupinealley.com/2013/feb/14/topojson/) for an example of error due to over-quantization.)
 
 If you are generating a small static map in the browser, the default quantization factor is 10,000 (`-q 1e4`) is probably sufficient. This means that there are a maximum of ten thousand differentiable values along each dimension.
 
 If you are generating a large high-resolution map, or if you want to allow the user to zoom in and see greater detail, you should increase the quantization factor by at least one or two orders of magnitude: `-q 1e5` or `-q 1e6`.
 
-When you run TopoJSON on the command line, it will output the maximum error as a result of quantization in meters. For example:
+When you run `topojson` on the command line, it will output the maximum error as a result of quantization in meters. For example:
 
 ```text
 quantization: maximum error 191m (0.00172°)
@@ -124,18 +126,18 @@ Simplification preserves topology; rather than running on each geometry object i
 
 * <i>--force-clockwise</i> <font color="#777">force clockwise exterior rings and counterclockwise interior rings</font>
 
-Input files must be topologically-consistent, in order to generate valid topological output. This means that for a shared arc between two features, the coordinates of the arc must be in exactly the same position and in the same order (or the reversed order). Spurious intermediate coordinates, or non-aligned coordinates, can prevent TopoJSON from detecting shared arcs and producing detached geometry objects.
+Input files must be topologically-consistent, in order to generate valid topological output. This means that for a shared arc between two features, the coordinates of the arc must be in exactly the same position and in the same order (or the reversed order). Spurious intermediate coordinates, or non-aligned coordinates, can prevent `topojson` from detecting shared arcs and producing detached geometry objects.
 
-Some input formats do not require a winding order for polygons; TopoJSON, in contrast, uses the right hand rule. Thus, by default, TopoJSON forces all polygons to be clockwise. Without this step, small input polygons with opposite winding order would cover more than one hemisphere. See [Jason Davies’ clipping demonstration](https://www.jasondavies.com/maps/clip/) for an example of such large polygons. If you wish to retain these polygons of unusual size, use the `--no-force-clockwise` argument to disable this behavior.
+Some input formats do not require a winding order for polygons; TopoJSON, in contrast, uses the right hand rule. Thus, by default, `topojson` forces all polygons to be clockwise. Without this step, small input polygons with opposite winding order would cover more than one hemisphere. See [Jason Davies’ clipping demonstration](https://www.jasondavies.com/maps/clip/) for an example of such large polygons. If you wish to retain these polygons of unusual size, use the `--no-force-clockwise` argument to disable this behavior.
 
-In the future, TopoJSON may include an ability to [remove extraneous antimeridian cuts](https://github.com/mbostock/topojson/issues/49), as is often seen along Antarctica. In the meantime, you may wish to remove these cuts manually.
+In the future, `topojson` may include an ability to [remove extraneous antimeridian cuts](https://github.com/mbostock/topojson/issues/49), as is often seen along Antarctica. In the meantime, you may wish to remove these cuts manually.
 
 ## Properties
 
 * <i>-p, --properties</i> <font color="#777">feature properties to preserve; no name preserves all properties</font>
 * <i>--shapefile-encoding</i> <font color="#777">character encoding for reading shapefile properties</font>
 
-By default, TopoJSON removes all properties. Use the `-p` (`--properties`) argument to retain all properties instead.
+By default, `topojson` removes all properties. Use the `-p` (`--properties`) argument to retain all properties instead.
 
 If you only want to retain *some* properties, pass an input property name to the `-p` argument. For example, `-p foo` will retain the property "foo". You can specify multiple properties to retain either by using multiple `-p` arguments, as in `-p foo -p bar`, or by using a comma to separate the property names, as in `-p foo,bar`. 
 
@@ -159,7 +161,7 @@ When using shapefiles as input, note that the default encoding is [ISO 8859-1](h
 
 * <i>--id-property</i> <font color="#777">name of feature property to promote to geometry id</font>
 
-By default, TopoJSON retains the `id` attribute of input features. If the input features do not have an ID defined, or if you wish to promote a property to the feature ID as part of the conversion to TopoJSON, use the `--id-property` argument. For example, to promote the "iso_3166_2" property to the ID:
+By default, `topojson` retains the `id` attribute of input features. If the input features do not have an ID defined, or if you wish to promote a property to the feature ID as part of the conversion to TopoJSON, use the `--id-property` argument. For example, to promote the "iso_3166_2" property to the ID:
 
 ```bash
 topojson -o output.json --id-property iso_3166_2 -- input.shp
