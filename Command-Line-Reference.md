@@ -6,6 +6,13 @@ In this document, “TopoJSON” refers to the [serialization format](Specificat
 topojson [options] [input file …]
 ```
 
+Input files can be one or more of:
+
+* .shp - ESRI shapefile
+* .csv - CSV
+* .tsv - TSV
+* .json - GeoJSON or TopoJSON
+
 Options:
 
 * <i>-o, --out</i> <font color="#777">output TopoJSON file name</font>
