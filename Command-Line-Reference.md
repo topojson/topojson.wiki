@@ -72,9 +72,6 @@ Thus, topology.objects.foo is the converted contents of the input foo.json file,
 
 ### Supported Input Formats
 
-* <i>--longitude</i> <font color="#777">name of the longitude property for CSV or TSV geometry input</font>
-* <i>--latitude</i> <font color="#777">name of the latitude property for CSV or TSV geometry input</font>
-
 `topojson` supports [GeoJSON](http://geojson.org/), [ESRI Shapefiles](http://www.esri.com/library/whitepapers/pdfs/shapefile.pdf) (via a JavaScript [shapefile parser](https://github.com/mbostock/shapefile)), CSV, TSV and TopoJSON as input. The type of input is inferred from the input file extensions:
 
 * <i>.shp</i> - ESRI shapefile
@@ -90,6 +87,11 @@ Some shapefiles may require reprojection before they can be converted to TopoJSO
 ogr2ogr -f 'ESRI Shapefile' -t_srs EPSG:4326 input-fixed.shp input.shp
 topojson -o output.json -- input-fixed.shp
 ```
+
+### CSV or TSV Points
+
+* <i>--longitude</i> <font color="#777">name of the longitude property for CSV or TSV geometry input</font>
+* <i>--latitude</i> <font color="#777">name of the latitude property for CSV or TSV geometry input</font>
 
 For CSV or TSV geometry input, each row represents a point feature. The names of the longitude and latitude properties can be configured using the `--longitude` and `--latitude` arguments, respectively. Any remaining properties can be used as output properties via the `-p` argument, as described below.
 
