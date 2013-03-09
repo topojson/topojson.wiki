@@ -34,7 +34,7 @@ This converts the GeoJSON file, input.json, to a TopoJSON file, output.json. Equ
 topojson input.json > output.json
 ```
 
-You can specify shapefiles as input:
+You can specify [ESRI shapefiles](http://www.esri.com/library/whitepapers/pdfs/shapefile.pdf) as input:
 
 ```bash
 topojson -o output.json input.shp
