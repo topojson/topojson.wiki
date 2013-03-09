@@ -109,7 +109,7 @@ quantization: maximum error 191m (0.00172°)
 
 The maximum error is the greatest difference between any input floating-point coordinate and the corresponding quantized fixed-point output coordinate. Above, 0.00172° (6.2[″](http://en.wikipedia.org/wiki/Minute_of_arc)) corresponds to 191 meters, assuming a spherical Earth of radius 6,371 kilometers. If you expect to display this map at a resolution higher than 200 meters per pixel, then you should increase the quantization accordingly!
 
-Quantization can cause coincident points. These coincident points will be removed, and thus the output geometry may have fewer coordinates than the input geometry. In the extreme case, such as highly-quantized small islands, the geometry objects can collapse down to a single point; these geometry objects will be output as null geometry objects with undefined type, as described in the [specification](Specification). For multipolygons, contained collapsed polygons will be removed from the multipolygon’s array.
+Quantization can cause coincident points. These coincident points will be removed, and thus the output geometry may have fewer coordinates than the input geometry. In the extreme case, such as highly-quantized small islands, the geometry objects can collapse down to a single point; these geometry objects will be output as null geometry objects with undefined type, as described in the [specification](Specification). For multipolygons, contained collapsed polygons will be removed from the multipolygon’s array. In the future, `topojson` may have an option to retain degenerate features.
 
 ## Simplification
 
