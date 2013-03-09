@@ -143,7 +143,7 @@ If you only want to retain *some* properties, pass an input property name to the
 
 The `-p` argument also allows you to rename properties, should you wish to convert an awkward input property name to a more usable output property name. Use the form `-p target=source` to rename an input property named "source" to the output property named "target". Renaming properties also works with multiple properties. For example, to downcase the property names "FOO" and "BAR", use `-p foo=FOO,bar=BAR`.
 
-If the properties referenced by `-p` are null or undefined, they are omitted from the output geometry object. If the output geometry object has no defined properties (that is, all properties are null or undefined), the geometry object will *not* have a properties object. Be careful dereferencing properties from geometry objects in the client, as `geometry.properties.name` will throw an error if the geometry object has no defined properties!
+If the properties referenced by `-p` are null or undefined, they are omitted from the output geometry object. If the output geometry object has no defined properties (that is, all properties are null or undefined), the geometry object will *not* have a properties object. Be careful dereferencing properties from geometry objects in the client, as dereferencing a property will throw an error if the geometry object has no properties object!
 
 You can use `-p` to map multiple input properties to the same output property name. For example, if you want the output property "name" to be defined from either the input property "STATE" or "COUNTY", use `-p name=STATE,name=COUNTY`. However, if an input feature has both properties ("STATE" and "COUNTY") defined, the value of the last one ("COUNTY") wins.
 
