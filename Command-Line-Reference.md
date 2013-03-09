@@ -161,7 +161,7 @@ When using shapefiles as input, the default encoding is [ISO 8859-1](http://en.w
 
 * <i>--id-property</i> <font color="#777">name of feature property to promote to geometry id</font>
 
-By default, `topojson` retains the `id` attribute of input features. If the input features do not have an ID defined, or if you wish to promote a property to the feature ID as part of the conversion to TopoJSON, use the `--id-property` argument. For example, to promote the "iso_3166_2" property to the ID:
+By default, `topojson` retains the `id` attribute of input features. If you wish to promote a property to the feature ID as part of the conversion to TopoJSON, use the `--id-property` argument. For example, to promote the "iso_3166_2" property to the ID:
 
 ```bash
 topojson -o output.json --id-property iso_3166_2 -- input.shp
