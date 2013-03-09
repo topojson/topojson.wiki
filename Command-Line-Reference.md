@@ -79,7 +79,7 @@ Thus, topology.objects.foo is the converted contents of the input foo.json file,
 * <i>.tsv</i> - TSV
 * <i>.json</i> - GeoJSON or TopoJSON
 
-If your input geometry is not in one of these common formats, use [ogr2ogr](http://www.gdal.org/ogr2ogr.html) to convert it first. See the [Let’s Make a Map](http://bost.ocks.org/mike/map/) tutorial for tips on installing ogr2ogr and GDAL. ogr2ogr has many other useful features not supported by `topojson`, including clipping and filtering geometry. Some shapefiles may require reprojection before they can be converted to TopoJSON; you can also use ogr2ogr to reproject to [EPSG:4326](http://spatialreference.org/ref/epsg/4326/), the [World Geodetic System](http://en.wikipedia.org/wiki/World_Geodetic_System). For example:
+If your input geometry is not in one of these common formats, use [ogr2ogr](http://www.gdal.org/ogr2ogr.html) to convert it first. See the [Let’s Make a Map](http://bost.ocks.org/mike/map/) tutorial for tips on installing ogr2ogr and GDAL. ogr2ogr has many other useful features not supported by `topojson`, including clipping, filtering and reprojection. For example, to reproject a shapefiles to the [World Geodetic System](http://en.wikipedia.org/wiki/World_Geodetic_System), [EPSG:4326](http://spatialreference.org/ref/epsg/4326/):
 
 ```bash
 ogr2ogr -f 'ESRI Shapefile' -t_srs EPSG:4326 input-fixed.shp input.shp
