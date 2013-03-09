@@ -81,10 +81,10 @@ Thus, topology.objects.foo is the converted contents of the input foo.json file,
 
 `topojson` supports [GeoJSON](http://geojson.org/), [ESRI Shapefiles](http://www.esri.com/library/whitepapers/pdfs/shapefile.pdf) (via a JavaScript [shapefile parser](https://github.com/mbostock/shapefile)), CSV, TSV and TopoJSON as input. The type of input is inferred from the input file extensions:
 
-* <i>.shp</i> - ESRI shapefile
-* <i>.csv</i> - CSV
-* <i>.tsv</i> - TSV
-* <i>.json</i> - GeoJSON or TopoJSON
+* <i>.json</i> <font color="#777">GeoJSON or TopoJSON</font>
+* <i>.shp</i> <font color="#777">ESRI shapefile</font>
+* <i>.csv</i> <font color="#777">comma-separated values (CSV)</font>
+* <i>.tsv</i> <font color="#777">tab-separated values (TSV)</font>
 
 If your input geometry is not in one of these common formats, use [ogr2ogr](http://www.gdal.org/ogr2ogr.html) to convert it first. See the [Let’s Make a Map](http://bost.ocks.org/mike/map/) tutorial for tips on installing ogr2ogr and GDAL. ogr2ogr has many other useful features not supported by `topojson`, including clipping, filtering and reprojection. For example, to reproject a shapefiles to the [World Geodetic System](http://en.wikipedia.org/wiki/World_Geodetic_System), [EPSG:4326](http://spatialreference.org/ref/epsg/4326/):
 
