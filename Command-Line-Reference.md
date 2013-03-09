@@ -68,7 +68,7 @@ The generated output TopoJSON file, here foobar.json, contains a *topology* as d
 }
 ```
 
-Thus, `topology.objects.foo` is the converted contents of the input foo.json file, and `topology.objects.bar` is the converted contents of the input bar.json file. Note that since they are both in the same topology, they will share the same arcs, even though they came from different input files!
+Thus, topology.objects.foo is the converted contents of the input foo.json file, and topology.objects.bar is the converted contents of the input bar.json file. Note that since they are both in the same topology, they will share the same arcs, even though they came from different input files!
 
 ### Supported Input Formats
 
