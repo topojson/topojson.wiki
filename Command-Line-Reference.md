@@ -24,8 +24,8 @@ Options:
 * <i>-p, --properties</i> <font color="#777">feature properties to preserve; no name preserves all properties</font>
 * <i>-e, --external-properties</i> <font color="#777">CSV or TSV file to join properties (by id) to output features</font>
 * <i>--shapefile-encoding</i> <font color="#777">character encoding for reading shapefile properties</font>
-* <i>--longitude</i> <font color="#777">name of the longitude property for CSV or TSV geometry input</font>
-* <i>--latitude</i> <font color="#777">name of the latitude property for CSV or TSV geometry input</font>
+* <i>-x, --longitude</i> <font color="#777">name of the longitude property for CSV or TSV geometry input</font>
+* <i>-y, --latitude</i> <font color="#777">name of the latitude property for CSV or TSV geometry input</font>
 
 ## Input and Output
 
@@ -95,10 +95,10 @@ topojson -o output.json -- input-fixed.shp
 
 ### CSV or TSV Points
 
-* <i>--longitude</i> <font color="#777">name of the longitude property for CSV or TSV geometry input</font>
-* <i>--latitude</i> <font color="#777">name of the latitude property for CSV or TSV geometry input</font>
+* <i>-x, --longitude</i> <font color="#777">name of the longitude property for CSV or TSV geometry input</font>
+* <i>-y, --latitude</i> <font color="#777">name of the latitude property for CSV or TSV geometry input</font>
 
-For CSV or TSV geometry input, each row represents a point feature. The names of the longitude and latitude properties can be configured using the `--longitude` and `--latitude` arguments, respectively. Any remaining properties can be used as output properties via the `-p` argument, as described below.
+For CSV or TSV geometry input, each row represents a point feature. The names of the longitude and latitude properties can be configured using the `-x` and `-y` (or equivalently `--longitude` and `--latitude`) options, respectively. Any remaining properties can be used as output properties via the `-p` argument, as described below.
 
 ## Quantization
 
