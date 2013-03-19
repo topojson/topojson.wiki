@@ -19,6 +19,8 @@ Options:
 * <i>-q, --quantization</i> <font color="#777">maximum number of differentiable points along either dimension</font>
 * <i>-s, --simplify</i> <font color="#777">precision threshold for Visvalingam simplification, in steradians</font>
 * <i>--simplify-proportion</i> <font color="#777">proportion of points to retain for Visvalingam simplification</font>
+* <i>--cartesian</i> <font color="#777">assume Cartesian coordinates</font>
+* <i>--spherical</i> <font color="#777">assume spherical coordinates</font>
 * <i>--force-clockwise</i> <font color="#777">force clockwise exterior rings and counterclockwise interior rings</font>
 * <i>--id-property</i> <font color="#777">name of feature property to promote to geometry id</font>
 * <i>-p, --properties</i> <font color="#777">feature properties to preserve; no name preserves all properties</font>
@@ -131,11 +133,15 @@ Simplification preserves topology; rather than running on each geometry object i
 
 ## Geometry
 
+* <i>--cartesian</i> <font color="#777">assume Cartesian coordinates</font>
+* <i>--spherical</i> <font color="#777">assume spherical coordinates</font>
 * <i>--force-clockwise</i> <font color="#777">force clockwise exterior rings and counterclockwise interior rings</font>
 
 Input files must be topologically-consistent, in order to generate valid topological output. This means that for a shared arc between two features, the coordinates of the arc must be in exactly the same position and in the same order (or the reversed order). Spurious intermediate coordinates, or non-aligned coordinates, can prevent `topojson` from detecting shared arcs and producing detached geometry objects.
 
 Some input formats do not require a winding order for polygons; TopoJSON, in contrast, uses the right hand rule. Thus, by default, `topojson` forces all polygons to be clockwise. Without this step, small input polygons with opposite winding order would cover more than one hemisphere. See [Jason Davies’ clipping demonstration](https://www.jasondavies.com/maps/clip/) for an example of such large polygons. If you wish to retain these polygons of unusual size, use the `--no-force-clockwise` argument to disable this behavior.
+
+By default, `topojson` assumes spherical coordinates if all input coordinates are within the range [±180°, ±90°]. If any coordinate is outside this range, `topojson` instead assumes Cartesian coordinates. You can make this behavior explicit by specifying either the `--spherical` or `--cartesian` option. When using spherical coordinates, simplification is performed using spherical triangle area (per [L’Huiler’s theorem](http://mathworld.wolfram.com/LHuiliersTheorem.html)); in Cartesian coordinates, [planar triangle area](http://mathworld.wolfram.com/TriangleArea.html) is used instead. It is an error to use `--spherical` if any coordinates are outside the range [±180°, ±90°]. Also note that using `--cartesian` implicitly changes the meaning of the `--simplify` argument to take square units rather than steradians.
 
 In the future, `topojson` may include an ability to [remove extraneous antimeridian cuts](https://github.com/mbostock/topojson/issues/49), as is often seen along Antarctica. In the meantime, you may wish to remove these cuts manually.
 
