@@ -8,9 +8,9 @@ Generate GeoJSON for the object in the topology.
 
 Generate a mesh for the object in the topology.
 
-<a name="topojson_neighbors" href="#wiki-topojson_neighbors">#</a> topojson.<b>neighbors</b>(<i>topology</i>, <i>objects</i>)
+<a name="topojson_neighbors" href="#wiki-topojson_neighbors">#</a> topojson.<b>neighbors</b>(<i>objects</i>)
 
-?
+Generates an array of zero or more neighboring objects for each object in the input *objects* array.
 
 <a name="topojson_version" href="#wiki-topojson_version">#</a> topojson.<b>version</b>
 
