@@ -34,4 +34,6 @@ See [this county choropleth](http://bl.ocks.org/mbostock/4060606) for example. N
 
 <a name="neighbors" href="#wiki-neighbors">#</a> topojson.<b>neighbors</b>(<i>objects</i>)
 
-Returns an array of zero or more neighboring objects for each object in the input *objects* array.
+Returns an array representing the set of neighboring objects for object in the specified *objects* array. The returned array has the same number of elements as the input array; each element *i* in the returned array is the array of indexes for neighbors of object *i* in the input array. For example, if the specified objects array contains the features *foo* and *bar*, and these features are neighbors, the returned array will be `[[1], [0]]`, indicating that *foo* is a neighbor of *bar* and *vice versa*.
+
+For a practical example, see the [world map](http://bl.ocks.org/mbostock/4180634) with topological coloring.
