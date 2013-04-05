@@ -13,6 +13,7 @@ Returns the GeoJSON Feature or FeatureCollection for the specified *object* in t
 Some examples:
 
 * A point is mapped to a feature with a geometry object of type “Point”.
+* Likewise for line strings, polygons, and other simple geometries.
 * A null geometry object (of type null in TopoJSON) is mapped to a feature with a null geometry object.
 * A geometry collection of points is mapped to a feature collection of features, each with a point geometry.
 * A geometry collection of geometry collections is mapped to a feature collection of features, each with a geometry collection.
