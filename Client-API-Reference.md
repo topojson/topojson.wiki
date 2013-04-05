@@ -4,7 +4,7 @@ To use TopoJSON in a client (such as a web browser), you’ll typically need to 
 <script src="http://d3js.org/topojson.v0.min.js"></script>
 ```
 
-This library exposes a single `topojson` object; the library [semantic version](http://semver.org) is available as topojson.version.
+This library exposes a single `topojson` object; the version is available as [topojson.version](http://semver.org).
 
 <a name="feature" href="#wiki-feature">#</a> topojson.<b>feature</b>(<i>topology</i>, <i>object</i>)
 
