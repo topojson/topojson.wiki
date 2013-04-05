@@ -11,7 +11,7 @@ Some examples:
 * A geometry collection of points is mapped to a feature collection of features, each with a point geometry.
 * A geometry collection of geometry collections is mapped to a feature collection of features, each with a geometry collection.
 
-<a name="topojson_mesh" href="#wiki-topojson_mesh">#</a> topojson.<b>mesh</b>(<i>topology</i>, <i>object</i>, [<i>filter</i>])
+<a name="mesh" href="#wiki-mesh">#</a> topojson.<b>mesh</b>(<i>topology</i>, <i>object</i>, [<i>filter</i>])
 
 Generate a GeoJSON MultiLineString geometry object representing the mesh for the specified *object* in the given *topology*. An optional *filter* function may be specified to prune arcs from the returned mesh. The filter function takes two arguments, *a* and *b*, representing the two geometry objects on either side of the current arc. If the arc is only used by a single geometry object, as is the case with exterior boundaries, then *a* and *b* are the same object. Thus, an easy way to produce a mesh of interior boundaries is:
 
@@ -21,10 +21,10 @@ var interiors = topojson.mesh(topology, object, function(a, b) { return a !== b;
 
 See [this county choropleth](http://bl.ocks.org/mbostock/4060606) for example. Note: the *a* and *b* objects are TopoJSON objects (pulled directly from the topology), and not automatically converted to GeoJSON features as by [topojson.feature](#wiki-feature).
 
-<a name="topojson_neighbors" href="#wiki-topojson_neighbors">#</a> topojson.<b>neighbors</b>(<i>objects</i>)
+<a name="neighbors" href="#wiki-neighbors">#</a> topojson.<b>neighbors</b>(<i>objects</i>)
 
 Returns an array of zero or more neighboring objects for each object in the input *objects* array.
 
-<a name="topojson_version" href="#wiki-topojson_version">#</a> topojson.<b>version</b>
+<a name="version" href="#wiki-version">#</a> topojson.<b>version</b>
 
 The string representing the [semantic version](http://semver.org) of the topojson library.
