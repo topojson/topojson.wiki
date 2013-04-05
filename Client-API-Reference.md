@@ -1,18 +1,30 @@
 ## topojson
 
-<a name="topojson_object" href="#wiki-topojson_object">#</a> topojson.<b>object</b>(<i>topology</i>, <i>object</i>)
+<a name="feature" href="#wiki-feature">#</a> topojson.<b>feature</b>(<i>topology</i>, <i>object</i>)
 
-Generate GeoJSON for the object in the topology.
+Generate a GeoJSON Feature or FeatureCollection for the specified *object* in the given *topology*. If the specified object is a GeometryCollection, a FeatureCollection is returned, and each geometry in the collection is mapped to a Feature. Otherwise, a Feature is returned.
+
+Some examples:
+
+* A point is mapped to a feature with a geometry object of type “Point”.
+* A null geometry object (of type null in TopoJSON) is mapped to a feature with a null geometry object.
+* A geometry collection of points is mapped to a feature collection of features, each with a point geometry.
+* A geometry collection of geometry collections is mapped to a feature collection of features, each with a geometry collection.
 
 <a name="topojson_mesh" href="#wiki-topojson_mesh">#</a> topojson.<b>mesh</b>(<i>topology</i>, <i>object</i>, [<i>filter</i>])
 
-Generate a mesh for the object in the topology.
+Generate a GeoJSON MultiLineString geometry object representing the mesh for the specified *object* in the given *topology*. An optional *filter* function may be specified to prune arcs from the returned mesh. The filter function takes two arguments, *a* and *b*, representing the two geometry objects on either side of the current arc. If the arc is only used by a single geometry object, as is the case with exterior boundaries, then *a* and *b* are the same object. Thus, an easy way to produce a mesh of interior boundaries is:
+
+```js
+var interiors = topojson.mesh(topology, object, function(a, b) { return a !== b; });
+```
+
+See [this county choropleth](http://bl.ocks.org/mbostock/4060606) for example. Note: the *a* and *b* objects are TopoJSON objects (pulled directly from the topology), and not automatically converted to GeoJSON features as by [topojson.feature](#wiki-feature).
 
 <a name="topojson_neighbors" href="#wiki-topojson_neighbors">#</a> topojson.<b>neighbors</b>(<i>objects</i>)
 
-Generates an array of zero or more neighboring objects for each object in the input *objects* array.
+Returns an array of zero or more neighboring objects for each object in the input *objects* array.
 
 <a name="topojson_version" href="#wiki-topojson_version">#</a> topojson.<b>version</b>
 
-A string storing the version of the topojson library.
-
+The string representing the [semantic version](http://semver.org) of the topojson library.
