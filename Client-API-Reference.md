@@ -8,7 +8,7 @@ This library exposes a single `topojson` object; the version is available as top
 
 <a name="feature" href="#wiki-feature">#</a> topojson.<b>feature</b>(<i>topology</i>, <i>object</i>)
 
-Generate a GeoJSON Feature or FeatureCollection for the specified *object* in the given *topology*. If the specified object is a GeometryCollection, a FeatureCollection is returned, and each geometry in the collection is mapped to a Feature. Otherwise, a Feature is returned.
+Returns the GeoJSON Feature or FeatureCollection for the specified *object* in the given *topology*. If the specified object is a GeometryCollection, a FeatureCollection is returned, and each geometry in the collection is mapped to a Feature. Otherwise, a Feature is returned.
 
 Some examples:
 
@@ -21,7 +21,7 @@ See [the tests](https://github.com/mbostock/topojson/blob/feature/test/feature-t
 
 <a name="mesh" href="#wiki-mesh">#</a> topojson.<b>mesh</b>(<i>topology</i>, <i>object</i>, [<i>filter</i>])
 
-Generate a GeoJSON MultiLineString geometry object representing the mesh for the specified *object* in the given *topology*. This is useful for rendering strokes in complicated objects efficiently, as edges that are shared by multiple features are only stroked once.
+Returns the GeoJSON MultiLineString geometry object representing the mesh for the specified *object* in the given *topology*. This is useful for rendering strokes in complicated objects efficiently, as edges that are shared by multiple features are only stroked once.
 
 An optional *filter* function may be specified to prune arcs from the returned mesh using the topology. The filter function takes two arguments, *a* and *b*, representing the two geometry objects on either side of the current arc. If the arc is only used by a single geometry object, as is the case with exterior boundaries, then *a* and *b* are the same object. Thus, an easy way to produce a mesh of interior boundaries is:
 
