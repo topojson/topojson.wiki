@@ -1,7 +1,7 @@
 To use TopoJSON, you’ll typically need to convert TopoJSON objects back into GeoJSON on the client; this functionality is provided by [topojson.js](https://github.com/mbostock/topojson/blob/master/topojson.js). The official release is hosted on [d3js.org](http://d3js.org):
 
 ```html
-<script src="http://d3js.org/topojson.v0.min.js"></script>
+<script src="http://d3js.org/topojson.v1.min.js"></script>
 ```
 
 This library exposes a single `topojson` object; the version is available as topojson.version per [semantic versioning](http://semver.org).
