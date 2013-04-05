@@ -1,4 +1,4 @@
-To use TopoJSON in a client (such as a web browser), you’ll typically need to use the TopoJSON client API, provided as topojson.js. You can host your own, or use the official release hosted on [d3js.org](http://d3js.org):
+To use TopoJSON in a client (such as a web browser), you’ll typically need to use the TopoJSON client API, provided as [topojson.js](https://github.com/mbostock/topojson/blob/master/topojson.js). The official release is hosted on [d3js.org](http://d3js.org):
 
 ```html
 <script src="http://d3js.org/topojson.v0.min.js"></script>
