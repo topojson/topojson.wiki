@@ -79,6 +79,12 @@ The generated output TopoJSON file, here foobar.json, contains a *topology* as d
 
 Thus, topology.objects.foo is the converted contents of the input foo.json file, and topology.objects.bar is the converted contents of the input bar.json file. Note that since they are both in the same topology, they will share the same arcs, even though they came from different input files!
 
+If you want to assign explicit names to the objects in the generated topology, rather than using the file name, you can prefix the input file with `name=`. For example, the following command will use the name “states” for us-states.json and “counties” for us-counties.json:
+
+```
+topojson -o us.json -- states=us-states.json counties=us-counties.json
+```
+
 ### Supported Input Formats
 
 `topojson` supports [GeoJSON](http://geojson.org/), [ESRI Shapefiles](http://www.esri.com/library/whitepapers/pdfs/shapefile.pdf) (via a JavaScript [shapefile parser](https://github.com/mbostock/shapefile)), CSV, TSV and TopoJSON as input. The type of input is inferred from the input file extensions:
