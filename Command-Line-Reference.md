@@ -77,13 +77,13 @@ The generated output TopoJSON file, here foobar.json, contains a *topology* as d
 }
 ```
 
-Thus, topology.objects.foo is the converted contents of the input foo.json file, and topology.objects.bar is the converted contents of the input bar.json file. Note that since they are both in the same topology, they will share the same arcs, even though they came from different input files!
-
-If you want to assign explicit names to the objects in the generated topology, rather than using the file name, you can prefix the input file with `name=`. For example, the following command will use the name “states” for us-states.json and “counties” for us-counties.json:
+Thus, topology.objects.foo is the converted contents of the input foo.json file, and topology.objects.bar is the converted contents of the input bar.json file. If you want to assign explicit names to the objects in the generated topology, rather than using the file name, you can prefix the input file with `name=`. For example, the following command will use the name “states” for us-states.json and “counties” for us-counties.json:
 
 ```
 topojson -o us.json -- states=us-states.json counties=us-counties.json
 ```
+
+All objects in a generated topology share the same set of arcs, even if they come from different input files!
 
 ### Supported Input Formats
 
