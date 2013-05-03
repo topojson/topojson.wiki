@@ -17,7 +17,7 @@ The following *options* may be specified:
 * id - a function for computing the id of each input feature.
 * property-transform - a function for remapping properties.
 
-If the coordinate system is not specified explicitly, then spherical coordinates will be used if the bounding box of the input objects are approximately within [±180°, ±90°]; otherwise Cartesian coordinates are assumed. Choice of coordinate system has little effect on computing the topology, but note that polar stitching is only enabled in spherical coordinates.
+If the coordinate system is not specified explicitly, then spherical coordinates will be used if the bounding box of the input objects are approximately within [±180°, ±90°]; otherwise Cartesian coordinates are assumed. Choice of coordinate system has little effect on computing the topology, but note that polar stitching is only enabled in spherical coordinates. If *options* are specified, but the coordinate system is not specified, this method will set the `coordinate-system` option to the inferred coordinate system (either "cartesian" or "spherical").
 
 The *id* function defaults to the following accessor:
 
@@ -53,3 +53,15 @@ function propertyTransform(properties, key, value) {
 ```
 
 If the property transform function returns true for any input property on a given feature, then any properties assigned by the property transform function will be present in the output feature. Otherwise, the output feature will have no defined properties. The default property transform function drops all properties.
+
+<a href="#wiki-simplify" name="simplify">#</a> topojson.<b>simplify</b>(<i>topology</i>[, <i>options</i>])
+
+…
+
+<a href="#wiki-filter" name="filter">#</a> topojson.<b>filter</b>(<i>topology</i>[, <i>options</i>])
+
+…
+
+<a href="#wiki-bind" name="bind">#</a> topojson.<b>bind</b>(<i>topology</i>, <i>propertiesById</i>)
+
+…
