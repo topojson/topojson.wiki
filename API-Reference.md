@@ -7,7 +7,7 @@ The reference implementation of TopoJSON provides two APIs.
 
 ## Client API
 
-The TopoJSON client API supports converting TopoJSON objects back into GeoJSON for use in a web browser. This functionality is provided by [topojson.js](https://github.com/mbostock/topojson/blob/master/topojson.js). The official release is hosted on [d3js.org](http://d3js.org):
+The TopoJSON client API supports converting TopoJSON objects back into GeoJSON for use in a web browser. This functionality is provided by [topojson.js](https://github.com/mbostock/topojson/blob/master/topojson.js), which you can download from the TopoJSON git repository. The official release is also hosted on [d3js.org](http://d3js.org):
 
 ```html
 <script src="http://d3js.org/topojson.v1.min.js"></script>
