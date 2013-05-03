@@ -4,9 +4,11 @@ This page covers the server (Node.js) module for the TopoJSON reference implemen
 var topojson = require("topojson");
 ```
 
-<a name="topology" href="#wiki-topology">#</a> topojson.<b>topology</b>(<i>map</i>[, <i>options</i>])
+<a name="topology" href="#wiki-topology">#</a> topojson.<b>topology</b>(<i>objects</i>[, <i>options</i>])
 
-Returns the TopoJSON topology representing the merger of the specified *map* of GeoJSON objects. The returned topology’s `objects` map will contain a geometry object for each feature or geometry object in the specified *map*. The following *options* may be specified:
+Returns the TopoJSON topology representing the merger of the specified map of GeoJSON *objects*. The returned topology’s `objects` will contain an object for each feature, feature collection or geometry in the specified map.
+
+The following *options* may be specified:
 
 * verbose - if truthy, informational messages will be output to stderr.
 * coordinate-system - either "cartesian", "spherical" or null to infer the coordinate system automatically.
