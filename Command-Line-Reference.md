@@ -22,12 +22,18 @@ Options:
 * <i>--cartesian</i> <font color="#777">assume Cartesian coordinates</font>
 * <i>--spherical</i> <font color="#777">assume spherical coordinates</font>
 * <i>--force-clockwise</i> <font color="#777">force clockwise exterior rings and counterclockwise interior rings</font>
+* <i>--stitch-poles</i> <font color="#777">splice antimeridian cuts for polygons that encompass a pole</font>
+* <i>--allow-empty</i> <font color="#777">preserve null or empty features (e.g., zero-area polygons)</font>
+* <i>--bbox</i> <font color="#777">include bbox property in generated topology</font>
 * <i>--id-property</i> <font color="#777">name of feature property to promote to geometry id</font>
 * <i>-p, --properties</i> <font color="#777">feature properties to preserve; no name preserves all properties</font>
 * <i>-e, --external-properties</i> <font color="#777">CSV or TSV file to join properties (by id) to output features</font>
 * <i>--shapefile-encoding</i> <font color="#777">character encoding for reading shapefile properties</font>
 * <i>-x, --longitude</i> <font color="#777">name of the longitude property for CSV or TSV geometry input</font>
 * <i>-y, --latitude</i> <font color="#777">name of the latitude property for CSV or TSV geometry input</font>
+* <i>--width</i> <font color="#777">scale and translate to fit a viewport of the specified width</font>
+* <i>--height</i> <font color="#777">scale and translate to fit a viewport of the specified height</font>
+* <i>--margin</i> <font color="#777">pixels of margin to reserve when scaling to fit a viewport</font>
 
 ## Input and Output
 
@@ -124,7 +130,7 @@ quantization: maximum error 191m (0.00172°)
 
 The maximum error is the greatest difference between any input floating-point coordinate and the corresponding quantized fixed-point output coordinate. Above, 0.00172° (6.2[″](http://en.wikipedia.org/wiki/Minute_of_arc)) corresponds to 191 meters, assuming a spherical Earth of radius 6,371 kilometers. If you expect to display this map at a resolution higher than 200 meters per pixel, then you should increase the quantization accordingly!
 
-Quantization can cause coincident points. These coincident points will be removed, and thus the output geometry may have fewer coordinates than the input geometry. In the extreme case, such as highly-quantized small islands, the geometry objects can collapse down to a single point; these geometry objects will be output as null geometry objects with undefined type, as described in the [specification](Specification). For multipolygons, contained collapsed polygons will be removed from the multipolygon’s array. In the future, `topojson` may have an option to retain degenerate features.
+Quantization can cause coincident points. These coincident points will be removed, and thus the output geometry may have fewer coordinates than the input geometry. In the extreme case, such as highly-quantized small islands, the geometry objects can collapse down to a single point; see the `--allow-empty` argument below to control whether these degenerate features are included in the output.
 
 ## Simplification
 
@@ -142,6 +148,9 @@ Simplification preserves topology; rather than running on each geometry object i
 * <i>--cartesian</i> <font color="#777">assume Cartesian coordinates</font>
 * <i>--spherical</i> <font color="#777">assume spherical coordinates</font>
 * <i>--force-clockwise</i> <font color="#777">force clockwise exterior rings and counterclockwise interior rings</font>
+* <i>--stitch-poles</i> <font color="#777">splice antimeridian cuts for polygons that encompass a pole</font>
+* <i>--allow-empty</i> <font color="#777">preserve null or empty features (e.g., zero-area polygons)</font>
+* <i>--bbox</i> <font color="#777">include bbox property in generated topology</font>
 
 Input files must be topologically-consistent, in order to generate valid topological output. This means that for a shared arc between two features, the coordinates of the arc must be in exactly the same position and in the same order (or the reversed order). Spurious intermediate coordinates, or non-aligned coordinates, can prevent `topojson` from detecting shared arcs and producing detached geometry objects.
 
@@ -149,7 +158,13 @@ Some input formats do not require a winding order for polygons; TopoJSON, in con
 
 By default, `topojson` assumes spherical coordinates if all input coordinates are within the range [±180°, ±90°]. If any coordinate is outside this range, `topojson` instead assumes Cartesian coordinates. You can make this behavior explicit by specifying either the `--spherical` or `--cartesian` option. When using spherical coordinates, simplification is performed using spherical triangle area (per [L’Huiler’s theorem](http://mathworld.wolfram.com/LHuiliersTheorem.html)); in Cartesian coordinates, [planar triangle area](http://mathworld.wolfram.com/TriangleArea.html) is used instead. It is an error to use `--spherical` if any coordinates are outside the range [±180°, ±90°]. Also note that using `--cartesian` implicitly changes the meaning of the `--simplify` argument to take square units rather than steradians.
 
-In the future, `topojson` may include an ability to [remove extraneous antimeridian cuts](https://github.com/mbostock/topojson/issues/49), as is often seen along Antarctica. In the meantime, you may wish to remove these cuts manually.
+By default when using spherical coordinates, `topojson` will remove extraneous antimeridian cuts for polygons that encompass a pole, such as Antarctica. Use the `--no-stitch-poles` argument to disable this behavior (or use Cartesian coordinates).
+
+By default, `topojson` will remove null and empty objects from the output. Use the `--allow-empty` argument to retain these objects. (Null geometry objects in TopoJSON have an undefined type, as described in the [specification](Specification).)
+
+To include a `bbox` property in the generated topology that represents the bounding box of all contained features, use the `--bbox` argument. The bounding box array follows the same format as GeoJSON: [x0, y0, x1, y1].
+
+When using Cartesian coordinates, use the `--width` and `--height` arguments to scale and translate the geometry to fit a viewport of the specified size. If `--width` is specified but not `--height`, or if `--height` is specified but not `--width`, the geometry is scaled to fit just the width or the height, respectively. An additional `--margin` argument can be used to reserve some pixels of padding from the edge of the viewport. See the [projected TopoJSON example](http://bl.ocks.org/mbostock/5557726) for a demonstration.
 
 ## Properties
 
