@@ -109,6 +109,12 @@ If the property transform function returns true for any input property on a give
 
 …
 
+<a href="#wiki-prune" name="prune">#</a> topojson.<b>prune</b>(<i>topology</i>[, <i>options</i>])
+
+Removes any unused arcs from the specified topology. The following *options* may be specified:
+
+* verbose - if truthy, informational messages will be output to stderr.
+
 <a href="#wiki-filter" name="filter">#</a> topojson.<b>filter</b>(<i>topology</i>[, <i>options</i>])
 
 …
