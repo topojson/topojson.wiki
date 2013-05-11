@@ -2,7 +2,7 @@
 
 ## 1.1.0 - May 11, 2013
 
-The `topojson` command-line now uses a hashtable rather than a sparse array to compute the topology. This eliminates most out-of-memory errors and offers dramatically better performance with large inputs, such as [zipcode tabulation areas](http://bl.ocks.org/mbostock/4965422) and [census blocks](http://bl.ocks.org/mbostock/4968288).
+The [`topojson` command-line](https://github.com/mbostock/topojson/wiki/Command-Line-Reference) now uses a hashtable rather than a sparse array to compute the topology. This eliminates most out-of-memory errors and offers dramatically better performance with large inputs, such as [zipcode tabulation areas](http://bl.ocks.org/mbostock/4965422) and [census blocks](http://bl.ocks.org/mbostock/4968288).
 
 Use the `--allow-empty` command-line flag to retain null or empty features in the generated topology. As before, these features are removed by default.
 
