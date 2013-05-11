@@ -143,7 +143,7 @@ Simplification is controlled using either the `-s` (`--simplify`) argument, whic
 
 Simplification preserves topology; rather than running on each geometry object independently, only the topology’s arcs are simplified. Thus, shared borders remain shared after simplification. Note that because topology is inferred from coincident points after quantization, the behavior of simplification is dependent on the quantization factor (`-q`) as described above. If simplification behaves unexpectedly, try increasing quantization precision by a factor of ten (e.g., `-q 1e5`).
 
-When using Cartesian coordinates (as when taking a projected shapefile as input, or using the `--cartesian` flag), the meaning of the simplification threshold changes to be in projected coordinates. In conjunction with the `--width` and `--height` arguments, you can specify a simplification threshold in pixels, which is convenient! See the [projected TopoJSON example](http://bl.ocks.org/mbostock/5557726) for a demonstration.
+When using Cartesian coordinates, the meaning of the simplification threshold changes to be in projected coordinates. In conjunction with the `--width` and `--height` arguments (described below), you can specify a simplification threshold in pixels, which is convenient! See the [projected TopoJSON example](http://bl.ocks.org/mbostock/5557726) for a demonstration.
 
 ## Geometry
 
