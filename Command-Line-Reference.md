@@ -17,7 +17,7 @@ Options:
 
 * <i>-o, --out</i> <font color="#777">output TopoJSON file name</font>
 * <i>-q, --quantization</i> <font color="#777">maximum number of differentiable points along either dimension</font>
-* <i>-s, --simplify</i> <font color="#777">precision threshold for Visvalingam simplification, in steradians</font>
+* <i>-s, --simplify</i> <font color="#777">precision threshold for Visvalingam simplification</font>
 * <i>--simplify-proportion</i> <font color="#777">proportion of points to retain for Visvalingam simplification</font>
 * <i>--cartesian</i> <font color="#777">assume Cartesian coordinates</font>
 * <i>--spherical</i> <font color="#777">assume spherical coordinates</font>
@@ -134,16 +134,16 @@ Quantization can cause coincident points. These coincident points will be remove
 
 ## Simplification
 
-* <i>-s, --simplify</i> <font color="#777">precision threshold for Visvalingam simplification, in steradians</font>
+* <i>-s, --simplify</i> <font color="#777">precision threshold for Visvalingam simplification</font>
 * <i>--simplify-proportion</i> <font color="#777">proportion of points to retain for Visvalingam simplification</font>
 
 Geometry simplification is different from quantization, but is another method of reducing the complexity of the geometry and the output file size substantially. See my tutorial on [Visvalingam simplification](http://bost.ocks.org/mike/simplify/) for an explanation of the algorithm and a demonstration.
 
-Simplification is controlled using either the `-s` (`--simplify`) argument, which specifies a threshold in [steradians](http://en.wikipedia.org/wiki/Steradian) for spherical coordinates (or local square units when used with `--cartesian`), or the `--simplify-proportion` argument, which specifies the fraction of coordinates (roughly corresponding to output file size) to retain. Use the latter if it is convenient, but specifying an explicit area threshold using `-s` may be safer assuming you know the output resolution of the map you are going to display. The `-s` threshold should be less than the per-pixel area of your map to avoid visual artifacts. Note that in the case of projections that are not equal-area, artifacts caused by over-simplification will be significantly more visible in areas of larger scale, such as near the poles when using the [Mercator projection](http://en.wikipedia.org/wiki/Mercator_projection). When in doubt, try it and see!
+Simplification is controlled using either the `-s` (`--simplify`) argument, which specifies an area threshold. The area is measured in [steradians](http://en.wikipedia.org/wiki/Steradian) for spherical coordinates, or local square units when used with `--cartesian`. You can instead use the `--simplify-proportion` argument to specify the fraction of coordinates (roughly corresponding to output file size) to retain. Use the latter if it is convenient, but specifying an explicit area threshold using `-s` may be safer assuming you know the output resolution of the map you are going to display. The `-s` threshold should be less than the per-pixel area of your map to avoid visual artifacts. Note that in the case of projections that are not equal-area, artifacts caused by over-simplification will be significantly more visible in areas of larger scale, such as near the poles when using the [Mercator projection](http://en.wikipedia.org/wiki/Mercator_projection). When in doubt, try it and see!
+
+When using Cartesian coordinates, the meaning of the simplification threshold changes to be in projected coordinates. In conjunction with the `--width` and `--height` arguments (described below), you can specify a simplification threshold in pixels, which is convenient!
 
 Simplification preserves topology; rather than running on each geometry object independently, only the topology’s arcs are simplified. Thus, shared borders remain shared after simplification. Note that because topology is inferred from coincident points after quantization, the behavior of simplification is dependent on the quantization factor (`-q`) as described above. If simplification behaves unexpectedly, try increasing quantization precision by a factor of ten (e.g., `-q 1e5`).
-
-When using Cartesian coordinates, the meaning of the simplification threshold changes to be in projected coordinates. In conjunction with the `--width` and `--height` arguments (described below), you can specify a simplification threshold in pixels, which is convenient! See the [projected TopoJSON example](http://bl.ocks.org/mbostock/5557726) for a demonstration.
 
 ## Geometry
 
@@ -152,6 +152,9 @@ When using Cartesian coordinates, the meaning of the simplification threshold ch
 * <i>--force-clockwise</i> <font color="#777">force clockwise exterior rings and counterclockwise interior rings</font>
 * <i>--stitch-poles</i> <font color="#777">splice antimeridian cuts for polygons that encompass a pole</font>
 * <i>--allow-empty</i> <font color="#777">preserve null or empty features (e.g., zero-area polygons)</font>
+* <i>--width</i> <font color="#777">scale and translate to fit a viewport of the specified width</font>
+* <i>--height</i> <font color="#777">scale and translate to fit a viewport of the specified height</font>
+* <i>--margin</i> <font color="#777">pixels of margin to reserve when scaling to fit a viewport</font>
 * <i>--bbox</i> <font color="#777">include bbox property in generated topology</font>
 
 Input files must be topologically-consistent, in order to generate valid topological output. This means that for a shared arc between two features, the coordinates of the arc must be in exactly the same position and in the same order (or the reversed order). Spurious intermediate coordinates, or non-aligned coordinates, can prevent `topojson` from detecting shared arcs and producing detached geometry objects.
@@ -166,7 +169,7 @@ By default, `topojson` will remove null and empty objects from the output. Use t
 
 To include a `bbox` property in the generated topology that represents the bounding box of all contained features, use the `--bbox` argument. The bounding box array follows the same format as GeoJSON: [x0, y0, x1, y1].
 
-When using Cartesian coordinates, use the `--width` and `--height` arguments to scale and translate the geometry to fit a viewport of the specified size. If `--width` is specified but not `--height`, or if `--height` is specified but not `--width`, the geometry is scaled to fit just the width or the height, respectively. An additional `--margin` argument can be used to reserve some pixels of padding from the edge of the viewport. See the [projected TopoJSON example](http://bl.ocks.org/mbostock/5557726) for a demonstration.
+When using Cartesian coordinates, use the `--width` and `--height` arguments to scale and translate the geometry to fit a viewport of the specified size. If `--width` is specified but not `--height`, or if `--height` is specified but not `--width`, the geometry is scaled to fit just the width or the height, respectively. An additional `--margin` argument can be used to reserve some pixels of padding from the edge of the viewport. See the [projected TopoJSON example](http://bl.ocks.org/mbostock/5557726).
 
 ## Properties
 
