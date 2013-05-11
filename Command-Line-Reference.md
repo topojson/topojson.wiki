@@ -163,9 +163,9 @@ Some input formats do not require a winding order for polygons; TopoJSON, in con
 
 By default, `topojson` assumes spherical coordinates if all input coordinates are within the range [±180°, ±90°]. If any coordinate is outside this range, `topojson` instead assumes Cartesian coordinates. You can make this behavior explicit by specifying either the `--spherical` or `--cartesian` option. When using spherical coordinates, simplification is performed using spherical triangle area (per [L’Huiler’s theorem](http://mathworld.wolfram.com/LHuiliersTheorem.html)); in Cartesian coordinates, [planar triangle area](http://mathworld.wolfram.com/TriangleArea.html) is used instead. It is an error to use `--spherical` if any coordinates are outside the range [±180°, ±90°]. Also note that using `--cartesian` implicitly changes the meaning of the `--simplify` argument to take square units rather than steradians.
 
-By default when using spherical coordinates, `topojson` will remove extraneous antimeridian cuts for polygons that encompass a pole, such as Antarctica. Use the `--no-stitch-poles` argument to disable this behavior (or use Cartesian coordinates).
+When using spherical coordinates, `topojson` will remove extraneous antimeridian cuts for polygons that encompass a pole, such as Antarctica. Use the `--no-stitch-poles` argument to disable this behavior (or use Cartesian coordinates).
 
-By default, `topojson` will remove null and empty objects from the output. Use the `--allow-empty` argument to retain these objects. (Null geometry objects in TopoJSON have an undefined type, as described in the [specification](Specification).)
+Normally `topojson` does not include null and empty objects in the output topology. These can arise either because they were present in the input, or as a result of quantization or simplification. Use the `--allow-empty` argument to retain empty and null features. (Null geometry objects in TopoJSON have an undefined type, as described in the [specification](Specification).)
 
 To include a `bbox` property in the generated topology that represents the bounding box of all contained features, use the `--bbox` argument. The bounding box array follows the same format as GeoJSON: [x0, y0, x1, y1].
 
