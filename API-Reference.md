@@ -57,7 +57,13 @@ var topojson = require("topojson");
 
 <a name="topology" href="#wiki-topology">#</a> topojson.<b>topology</b>(<i>objects</i>[, <i>options</i>])
 
-Returns the TopoJSON topology representing the merger of the specified map of GeoJSON *objects*. The returned topology’s `objects` will contain an object for each feature, feature collection or geometry in the specified map.
+Returns the TopoJSON topology representing the merger of the specified map of GeoJSON *objects*. The returned topology’s `objects` will contain an object for each feature, feature collection or geometry in the specified map. For example, if you want to convert a single GeoJSON feature collection to TopoJSON:
+
+```js
+var collection = {type: "FeatureCollection", features: […]}; // GeoJSON
+var topology = topojson.topology({collection: collection}); // convert to TopoJSON
+console.log(topology.objects.collection); // inspect TopoJSON
+```
 
 The following *options* may be specified:
 
