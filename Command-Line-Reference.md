@@ -176,9 +176,11 @@ When using Cartesian coordinates, use the `--width` and `--height` arguments to 
 * <i>-p, --properties</i> <font color="#777">feature properties to preserve; no name preserves all properties</font>
 * <i>--shapefile-encoding</i> <font color="#777">character encoding for reading shapefile properties</font>
 
-By default, `topojson` removes all properties. Use the `-p` (`--properties`) argument to retain all properties instead.
+By default, `topojson` removes all properties. Use the `-p` (`--properties`) argument to retain some or all properties.
 
 If you only want to retain *some* properties, pass an input property name to the `-p` argument. For example, `-p foo` will retain the property "foo". You can specify multiple properties to retain either by using multiple `-p` arguments, as in `-p foo -p bar`, or by using a comma to separate the property names, as in `-p foo,bar`. 
+
+If you want to retain *all* properties, pass the `-p` argument as the last option on the command line, with no value. Ie: `topojson input.geojson -o output.topojson -p`.
 
 The `-p` argument also allows you to rename properties, should you wish to convert an awkward input property name to a more usable output property name. Use the form `-p target=source` to rename an input property named "source" to the output property named "target". Renaming properties also works with multiple properties. For example, to downcase the property names "FOO" and "BAR", use `-p foo=FOO,bar=BAR`.
 
