@@ -33,7 +33,7 @@ See [the tests](https://github.com/mbostock/topojson/blob/feature/test/feature-t
 
 Returns the GeoJSON MultiLineString geometry object representing the mesh for the specified *object* in the given *topology*. This is useful for rendering strokes in complicated objects efficiently, as edges that are shared by multiple features are only stroked once.
 
-An optional *filter* function may be specified to prune arcs from the returned mesh using the topology. The filter function takes two arguments, *a* and *b*, representing the two geometry objects on either side of the current arc. If the arc is only used by a single geometry object, as is the case with exterior boundaries, then *a* and *b* are the same object. Thus, an easy way to produce a mesh of interior boundaries is:
+An optional *filter* function may be specified to prune arcs from the returned mesh using the topology. The filter function is called once for each candidate arc and takes two arguments, *a* and *b*, two geometry objects that share that arc. Each arc is only included in the resulting mesh if the filter function returns true. For typical map topologies the geometries *a* and *b* are adjacent polygons and the candidate arc is their boundary. If an arc is only used by a single geometry then *a* and *b* are identical. This property is useful for separating interior and exterior boundaries; an easy way to produce a mesh of interior boundaries is:
 
 ```js
 var interiors = topojson.mesh(topology, object, function(a, b) { return a !== b; });
