@@ -19,3 +19,4 @@ Lastly, encoding topology has numerous useful applications for maps and visualiz
 * [[Release Notes]]
 * [topojson on Stack Overflow](http://stackoverflow.com/questions/tagged/topojson)
 * [Let's Make a Map](http://bost.ocks.org/mike/map/)
+* [25 minute SotM conference talk](http://vimeopro.com/openstreetmapus/state-of-the-map-us-2013/video/68099164) by Nelson Minar, also [PDF slides](http://www.somebits.com/~nelson/SotM-2013-TopoJSON.pdf)
