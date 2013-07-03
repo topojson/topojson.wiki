@@ -1,5 +1,3 @@
-# API Reference
-
 The reference implementation of TopoJSON provides two APIs.
 
 * The [client API](#client-api) supports conversion _from_ TopoJSON (to GeoJSON) for display in a browser.
