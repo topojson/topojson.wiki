@@ -11,7 +11,7 @@ The TopoJSON client API supports converting TopoJSON objects back into GeoJSON f
 <script src="http://d3js.org/topojson.v1.min.js"></script>
 ```
 
-This library exposes a single `topojson` object; the version is available as topojson.version per [semantic versioning](http://semver.org).
+This library exposes a single `topojson` object; the version is available as topojson.version per [semantic versioning](http://semver.org). The TopoJSON client API supports so-called “modern” browsers, which generally means everything except IE8 and below. 
 
 <a name="feature" href="#wiki-feature">#</a> topojson.<b>feature</b>(<i>topology</i>, <i>object</i>)
 
