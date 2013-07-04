@@ -19,8 +19,8 @@ Options:
 * <i>-q, --quantization</i> <font color="#777">maximum number of differentiable points along either dimension</font>
 * <i>-s, --simplify</i> <font color="#777">precision threshold for Visvalingam simplification</font>
 * <i>--simplify-proportion</i> <font color="#777">proportion of points to retain for Visvalingam simplification</font>
-* <i>--cartesian</i> <font color="#777">assume Cartesian coordinates</font>
-* <i>--spherical</i> <font color="#777">assume spherical coordinates</font>
+* <i>--cartesian</i> <font color="#777">assume Cartesian input coordinates</font>
+* <i>--spherical</i> <font color="#777">assume spherical input coordinates</font>
 * <i>--force-clockwise</i> <font color="#777">force clockwise exterior rings and counterclockwise interior rings</font>
 * <i>--stitch-poles</i> <font color="#777">splice antimeridian cuts for polygons that encompass a pole</font>
 * <i>--allow-empty</i> <font color="#777">preserve null or empty features (e.g., zero-area polygons)</font>
@@ -31,6 +31,7 @@ Options:
 * <i>--shapefile-encoding</i> <font color="#777">character encoding for reading shapefile properties</font>
 * <i>-x, --longitude</i> <font color="#777">name of the longitude property for CSV or TSV geometry input</font>
 * <i>-y, --latitude</i> <font color="#777">name of the latitude property for CSV or TSV geometry input</font>
+* <i>--projection</i> <font color="#777">project spherical input geometry using a D3 geographic projection</font>
 * <i>--width</i> <font color="#777">scale and translate to fit a viewport of the specified width</font>
 * <i>--height</i> <font color="#777">scale and translate to fit a viewport of the specified height</font>
 * <i>--margin</i> <font color="#777">pixels of margin to reserve when scaling to fit a viewport</font>
@@ -152,6 +153,7 @@ Simplification preserves topology; rather than running on each geometry object i
 * <i>--force-clockwise</i> <font color="#777">force clockwise exterior rings and counterclockwise interior rings</font>
 * <i>--stitch-poles</i> <font color="#777">splice antimeridian cuts for polygons that encompass a pole</font>
 * <i>--allow-empty</i> <font color="#777">preserve null or empty features (e.g., zero-area polygons)</font>
+* <i>--projection</i> <font color="#777">project spherical input geometry using a D3 geographic projection</font>
 * <i>--width</i> <font color="#777">scale and translate to fit a viewport of the specified width</font>
 * <i>--height</i> <font color="#777">scale and translate to fit a viewport of the specified height</font>
 * <i>--margin</i> <font color="#777">pixels of margin to reserve when scaling to fit a viewport</font>
@@ -168,6 +170,8 @@ When using spherical coordinates, `topojson` will remove extraneous antimeridian
 Normally `topojson` does not include null and empty objects in the output topology. These can arise either because they were present in the input, or as a result of quantization or simplification. Use the `--allow-empty` argument to retain empty and null features. (Null geometry objects in TopoJSON have an undefined type, as described in the [specification](Specification).)
 
 To include a `bbox` property in the generated topology that represents the bounding box of all contained features, use the `--bbox` argument. The bounding box array follows the same format as GeoJSON: [x0, y0, x1, y1].
+
+You can use `--projection` to convert spherical input geometry to Cartesian coordinates via a [D3 geographic projection](https://github.com/d3/d3-geo-projection). For example, `--projection 'd3.geo.albersUsa()'` will project geometry using a composite Albers equal-area conic projection suitable for the contiguous United States, Alaska and Hawaii.
 
 When using Cartesian coordinates, use the `--width` and `--height` arguments to scale and translate the geometry to fit a viewport of the specified size. If `--width` is specified but not `--height`, or if `--height` is specified but not `--width`, the geometry is scaled to fit just the width or the height, respectively. An additional `--margin` argument can be used to reserve some pixels of padding from the edge of the viewport. See the [projected TopoJSON example](http://bl.ocks.org/mbostock/5557726).
 
