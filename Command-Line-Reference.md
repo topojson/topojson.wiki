@@ -231,7 +231,7 @@ The `--id-property` argument can take multiple input property names to compute t
 For convenience, you can specify a CSV or TSV file to `topojson` that specifies additional properties that you want to bind to output geometry objects. For example, say you had a TSV file like this:
 
 ```text
-id	rate
+FIPS	rate
 1001	.097
 1003	.091
 1005	.134
@@ -257,4 +257,4 @@ topojson \
   -- input.shp
 ```
 
-Here, the input property "FIPS" is coerced to a number and used as the feature identifier. Then, the output property "unemployment" is generated from the external data file, unemployment.tsv, which defines the input property "rate". This property is also coerced to a number, which is necessary because CSV and TSV files are untyped.
+Here, the input property "FIPS" is coerced to a number and used as the feature identifier; likewise, the column named "FIPS" is used as the identifier in the CSV file. (If your CSV file uses a different column name for the feature identifier, you can specify multiple id properties, such as `--id-property=+FIPS,+id`.) Then, the output property "unemployment" is generated from the external data file, unemployment.tsv, which defines the input property "rate". This property is also coerced to a number, which is necessary because CSV and TSV files are untyped.
