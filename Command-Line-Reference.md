@@ -21,8 +21,8 @@ Options:
 * <i>--simplify-proportion</i> <font color="#777">proportion of points to retain for Visvalingam simplification</font>
 * <i>--cartesian</i> <font color="#777">assume Cartesian input coordinates</font>
 * <i>--spherical</i> <font color="#777">assume spherical input coordinates</font>
-* <i>--force-clockwise</i> <font color="#777">force clockwise exterior rings and counterclockwise interior rings</font>
-* <i>--stitch-poles</i> <font color="#777">splice antimeridian cuts for polygons that encompass a pole</font>
+* <i>--no-force-clockwise</i> <font color="#777">do not force clockwise exterior rings and counterclockwise interior rings</font>
+* <i>--no-stitch-poles</i> <font color="#777">do not splice antimeridian cuts for polygons that encompass a pole</font>
 * <i>--allow-empty</i> <font color="#777">preserve null or empty features (e.g., zero-area polygons)</font>
 * <i>--bbox</i> <font color="#777">include bbox property in generated topology</font>
 * <i>--id-property</i> <font color="#777">name of feature property to promote to geometry id</font>
@@ -150,8 +150,8 @@ Simplification preserves topology; rather than running on each geometry object i
 
 * <i>--cartesian</i> <font color="#777">assume Cartesian coordinates</font>
 * <i>--spherical</i> <font color="#777">assume spherical coordinates</font>
-* <i>--force-clockwise</i> <font color="#777">force clockwise exterior rings and counterclockwise interior rings</font>
-* <i>--stitch-poles</i> <font color="#777">splice antimeridian cuts for polygons that encompass a pole</font>
+* <i>--no-force-clockwise</i> <font color="#777">do not force clockwise exterior rings and counterclockwise interior rings</font>
+* <i>--no-stitch-poles</i> <font color="#777">do not splice antimeridian cuts for polygons that encompass a pole</font>
 * <i>--allow-empty</i> <font color="#777">preserve null or empty features (e.g., zero-area polygons)</font>
 * <i>--projection</i> <font color="#777">project spherical input geometry using a D3 geographic projection</font>
 * <i>--width</i> <font color="#777">scale and translate to fit a viewport of the specified width</font>
