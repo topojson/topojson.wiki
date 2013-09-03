@@ -16,7 +16,7 @@ Input files can be one or more of:
 Options:
 
 * <i>-o, --out</i> <font color="#777">output TopoJSON file name</font>
-* <i>-q, --quantization</i> <font color="#777">maximum number of differentiable points along either dimension</font>
+* <i>-q, --quantization, --no-quantization</i> <font color="#777">maximum number of differentiable points along either dimension</font>
 * <i>-s, --simplify</i> <font color="#777">precision threshold for Visvalingam simplification</font>
 * <i>--simplify-proportion</i> <font color="#777">proportion of points to retain for Visvalingam simplification</font>
 * <i>--cartesian</i> <font color="#777">assume Cartesian input coordinates</font>
@@ -117,21 +117,23 @@ For CSV or TSV geometry input, each row represents a point feature. The names of
 
 ## Quantization
 
-* <i>-q, --quantization</i> <font color="#777">maximum number of differentiable points along either dimension</font>
+* <i>-q, --quantization, --no-quantization</i> <font color="#777">maximum number of differentiable points along either dimension</font>
 
-Unlike GeoJSON, ESRI shapefiles, and other popular formats, TopoJSON uses quantized (fixed-point) coordinates rather than floating-point coordinates. This means that you need to tell `topojson` how much precision to retain in the input geometry. The more precision you retain, the more accurate the encoded geometry, and the larger the file size. (See [Josh Livni’s post](http://porcupinealley.com/2013/feb/14/topojson/) for an example of error due to over-quantization.)
+Unlike GeoJSON, ESRI shapefiles, and other popular formats, TopoJSON uses quantized (fixed-point) coordinates by default, rather than floating-point coordinates. This means that you need to tell `topojson` how much precision to retain in the input geometry. The more precision you retain, the more accurate the encoded geometry, and the larger the file size. (See [Josh Livni’s post](http://porcupinealley.com/2013/feb/14/topojson/) for an example of error due to over-quantization.)
+
+To disable quantization, specify `--no-quantization`. This will result in significantly larger files, and may also produce messier topologies due to inaccuracies in non-topological inputs.
 
 If you are generating a small static map in the browser, the default quantization factor is 10,000 (`-q 1e4`) is probably sufficient. This means that there are a maximum of ten thousand differentiable values along each dimension. If you are generating a large high-resolution map, or if you want to allow the user to zoom in and see greater detail, you should increase the quantization factor by at least one or two orders of magnitude: `-q 1e5` or `-q 1e6`.
 
-When you run `topojson` on the command line, it will output the maximum error as a result of quantization in meters. For example:
+When you run `topojson` on the command line, it will output the quantization precision in meters along *x* and *y*. For example:
 
 ```text
-quantization: maximum error 191m (0.00172°)
+quantization: 400m (0.00360°) 188m (0.00169°)
 ```
 
-The maximum error is the greatest difference between any input floating-point coordinate and the corresponding quantized fixed-point output coordinate. Above, 0.00172° (6.2[″](http://en.wikipedia.org/wiki/Minute_of_arc)) corresponds to 191 meters, assuming a spherical Earth of radius 6,371 kilometers. If you expect to display this map at a resolution higher than 200 meters per pixel, then you should increase the quantization accordingly!
+The precision is the interval between quantized fixed-point output coordinates. Above, 0.00360° (12.96[″](http://en.wikipedia.org/wiki/Minute_of_arc)) corresponds to 400 meters, assuming a spherical Earth of radius 6,371 kilometers. If you expect to display this map at a resolution higher than 400 meters per pixel, then you should increase the quantization accordingly!
 
-Quantization can cause coincident points. These coincident points will be removed, and thus the output geometry may have fewer coordinates than the input geometry. In the extreme case, such as highly-quantized small islands, the geometry objects can collapse down to a single point; see the `--allow-empty` argument below to control whether these degenerate features are included in the output.
+Quantization causes coincident points. You may want to increase the quantization factor to produce a cleaner topology, as overly-quantized inputs may result in excessive arc intersection due to these coincident points. Coincident points along an arc will be removed, and thus the output geometry may have fewer coordinates than the input geometry. In the extreme case, such as highly-quantized small islands, the geometry objects can collapse down to a single point; see the `--allow-empty` argument below to control whether these degenerate features are included in the output.
 
 ## Simplification
 
