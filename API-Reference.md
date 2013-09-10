@@ -25,7 +25,7 @@ Some examples:
 * A geometry collection of points is mapped to a feature collection of features, each with a point geometry.
 * A geometry collection of geometry collections is mapped to a feature collection of features, each with a geometry collection.
 
-See [the tests](https://github.com/mbostock/topojson/blob/feature/test/feature-test.js) for more examples.
+See [the tests](https://github.com/mbostock/topojson/blob/master/test/feature-test.js) for more examples.
 
 <a name="mesh" href="#wiki-mesh">#</a> topojson.<b>mesh</b>(<i>topology</i>, <i>object</i>, [<i>filter</i>])
 
