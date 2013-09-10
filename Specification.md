@@ -1,0 +1,1 @@
+Moved to <https://github.com/topojson/topojson-specification/blob/master/README.md>.
