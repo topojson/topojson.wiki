@@ -109,6 +109,8 @@ function propertyTransform(properties, key, value) {
 
 If the property transform function returns true for any input property on a given feature, then any properties assigned by the property transform function will be present in the output feature. Otherwise, the output feature will have no defined properties. The default property transform function drops all properties.
 
+Note that the input to `topojson.topology` is modified in-place, so if you intend to use the GeoJSON input after creating a TopoJSON representation, clone the input first.
+
 <a href="#wiki-simplify" name="simplify">#</a> topojson.<b>simplify</b>(<i>topology</i>[, <i>options</i>])
 
 …
