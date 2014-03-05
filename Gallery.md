@@ -22,4 +22,4 @@ Welcome to the **TopoJSON gallery**. Feel free to add links to your work! If you
 * [World Map](http://bl.ocks.org/4188334) with automatic map coloring - Jason Davies
 * [World Tour](http://bl.ocks.org/4183330) with animated projection transitions
 * [New York State counties linked to bar chart] (http://www.zevross.com/tech/d3/) - Zev Ross
-* [Costa Rica Administrative Division] (http://bl.ocks.org/arce/23ccbfca3742774dca0c) - Armando Arce
+* [Costa Rica Administrative Division] (http://bl.ocks.org/arce/9357998) - Armando Arce
