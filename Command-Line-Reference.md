@@ -23,7 +23,7 @@ Options:
 * <i>--spherical</i> <font color="#777">assume spherical input coordinates</font>
 * <i>--no-force-clockwise</i> <font color="#777">do not force clockwise exterior rings and counterclockwise interior rings</font>
 * <i>--no-stitch-poles</i> <font color="#777">do not splice antimeridian cuts for polygons that encompass a pole</font>
-* <i>--allow-empty</i> <font color="#777">preserve null or empty features (e.g., zero-area polygons)</font>
+* <i>--filter</i> <font color="#777">preserve null or empty features (e.g., zero-area polygons)</font>
 * <i>--bbox</i> <font color="#777">include bbox property in generated topology</font>
 * <i>--id-property</i> <font color="#777">name of feature property to promote to geometry id</font>
 * <i>-p, --properties</i> <font color="#777">feature properties to preserve; no name preserves all properties</font>
@@ -133,7 +133,7 @@ quantization: 400m (0.00360°) 188m (0.00169°)
 
 The precision is the interval between quantized fixed-point output coordinates. Above, 0.00360° (12.96[″](http://en.wikipedia.org/wiki/Minute_of_arc)) corresponds to 400 meters, assuming a spherical Earth of radius 6,371 kilometers. If you expect to display this map at a resolution higher than 400 meters per pixel, then you should increase the quantization accordingly!
 
-Quantization causes coincident points. You may want to increase the quantization factor to produce a cleaner topology, as overly-quantized inputs may result in excessive arc intersection due to these coincident points. Coincident points along an arc will be removed, and thus the output geometry may have fewer coordinates than the input geometry. In the extreme case, such as highly-quantized small islands, the geometry objects can collapse down to a single point; see the `--allow-empty` argument below to control whether these degenerate features are included in the output.
+Quantization causes coincident points. You may want to increase the quantization factor to produce a cleaner topology, as overly-quantized inputs may result in excessive arc intersection due to these coincident points. Coincident points along an arc will be removed, and thus the output geometry may have fewer coordinates than the input geometry. In the extreme case, such as highly-quantized small islands, the geometry objects can collapse down to a single point; see the `--filter` argument below to control whether these degenerate features are included in the output.
 
 ## Simplification
 
@@ -154,7 +154,7 @@ Simplification preserves topology; rather than running on each geometry object i
 * <i>--spherical</i> <font color="#777">assume spherical coordinates</font>
 * <i>--no-force-clockwise</i> <font color="#777">do not force clockwise exterior rings and counterclockwise interior rings</font>
 * <i>--no-stitch-poles</i> <font color="#777">do not splice antimeridian cuts for polygons that encompass a pole</font>
-* <i>--allow-empty</i> <font color="#777">preserve null or empty features (e.g., zero-area polygons)</font>
+* <i>--filter</i> <font color="#777">preserve null or empty features (e.g., zero-area polygons)</font>
 * <i>--projection</i> <font color="#777">project spherical input geometry using a D3 geographic projection</font>
 * <i>--width</i> <font color="#777">scale and translate to fit a viewport of the specified width</font>
 * <i>--height</i> <font color="#777">scale and translate to fit a viewport of the specified height</font>
@@ -169,7 +169,7 @@ By default, `topojson` assumes spherical coordinates if all input coordinates ar
 
 When using spherical coordinates, `topojson` will remove extraneous antimeridian cuts for polygons that encompass a pole, such as Antarctica. Use the `--no-stitch-poles` argument to disable this behavior (or use Cartesian coordinates).
 
-Normally `topojson` does not include null and empty objects in the output topology. These can arise either because they were present in the input, or as a result of quantization or simplification. Use the `--allow-empty` argument to retain empty and null features. (Null geometry objects in TopoJSON have an undefined type, as described in the [specification](Specification).)
+Normally `topojson` does not include null and empty objects in the output topology. These can arise either because they were present in the input, or as a result of quantization or simplification. Use the `--filter=none` argument to retain empty and null features. (Null geometry objects in TopoJSON have an undefined type, as described in the [specification](Specification).) Use `--filter=small` if you want small rings that are attached to other rings to be removed; the default filter behavior, `--filter=small-detached`, only removes small rings that are not attached to other polygons, such as islands.
 
 To include a `bbox` property in the generated topology that represents the bounding box of all contained features, use the `--bbox` argument. The bounding box array follows the same format as GeoJSON: [x0, y0, x1, y1].
 
