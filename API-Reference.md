@@ -27,6 +27,10 @@ Some examples:
 
 See [the tests](https://github.com/mbostock/topojson/blob/master/test/feature-test.js) for more examples.
 
+<a name="merge" href="#wiki-merge">#</a> topojson.<b>merge</b>(<i>topology</i>, <i>objects</i>)
+
+Returns the GeoJSON MultiPolygon geometry object representing the union for the specified array of Polygon and MultiPolygon *objects* in the given *topology*. Interior borders shared by adjacent polygons are removed. See [Merging States](http://bl.ocks.org/mbostock/5416405) for an example.
+
 <a name="mesh" href="#wiki-mesh">#</a> topojson.<b>mesh</b>(<i>topology</i>, <i>object</i>, [<i>filter</i>])
 
 Returns the GeoJSON MultiLineString geometry object representing the mesh for the specified *object* in the given *topology*. This is useful for rendering strokes in complicated objects efficiently, as edges that are shared by multiple features are only stroked once.
