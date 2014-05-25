@@ -29,6 +29,7 @@ Options:
 * <i>-p, --properties</i> <font color="#777">feature properties to preserve; no name preserves all properties</font>
 * <i>-e, --external-properties</i> <font color="#777">CSV or TSV file to join properties (by id) to output features</font>
 * <i>--shapefile-encoding</i> <font color="#777">character encoding for reading shapefile properties</font>
+* <i>--ignore-shapefile-properties</i> <font color="#777">skip reading shapefile properties (.dbf) for faster performance</font>
 * <i>-x, --longitude</i> <font color="#777">name of the longitude property for CSV or TSV geometry input</font>
 * <i>-y, --latitude</i> <font color="#777">name of the latitude property for CSV or TSV geometry input</font>
 * <i>--projection</i> <font color="#777">project spherical input geometry using a D3 geographic projection</font>
@@ -181,6 +182,7 @@ When using Cartesian coordinates, use the `--width` and `--height` arguments to 
 
 * <i>-p, --properties</i> <font color="#777">feature properties to preserve; no name preserves all properties</font>
 * <i>--shapefile-encoding</i> <font color="#777">character encoding for reading shapefile properties</font>
+* <i>--ignore-shapefile-properties</i> <font color="#777">skip reading shapefile properties (.dbf) for faster performance</font>
 
 By default, `topojson` removes all properties. Use the `-p` (`--properties`) argument to retain some or all properties.
 
@@ -203,6 +205,8 @@ topojson -o output.json -p +iso_n3 -- input.shp
 (Note: it is not currently possible to preserve properties whose name contains a comma, leading plus or equals sign.)
 
 When using shapefiles as input, the default encoding is [ISO 8859-1](http://en.wikipedia.org/wiki/ISO/IEC_8859-1) for legacy reasons. You can change the encoding to the more expressive [UTF-8](http://en.wikipedia.org/wiki/UTF-8) encoding by saying `--shapefile-encoding utf8`.
+
+When reading an input shapefile from a file, TopoJSON attempts to load a matching .dbf file with the same filename prefix to obtain shapefile properties. If the .dbf file does not exist, an error will be thrown. To prevent the file from being loaded, use `--ignore-shapefile-properties`. This also improves performance if the properties are not needed.
 
 ### IDs
 
