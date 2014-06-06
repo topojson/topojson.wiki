@@ -105,21 +105,23 @@ function id(d) {
 The *property transform* function can likewise be used to remap properties on input features to the output topology. The property transform function has the following interface:
 
 ```js
-function propertyTransform(properties, key, value) {
-  return hasProperty;
+function propertyTransform(feature) {
+  return {
+    "foo": 42,
+    "bar": "hello!"
+  };
 }
 ```
 
-For example, to copy all properties from the input features:
+For example, to preserve all input properties:
 
 ```js
-function propertyTransform(properties, key, value) {
-  properties[key] = value;
-  return true;
+function propertyTransform(feature) {
+  return feature.properties;
 }
 ```
 
-If the property transform function returns true for any input property on a given feature, then any properties assigned by the property transform function will be present in the output feature. Otherwise, the output feature will have no defined properties. The default property transform function drops all properties.
+If the property transform function returns null or an empty object, then the output feature will have no defined properties. The default property transform function drops all properties; use `-p` to preserve properties.
 
 Note that the input to `topojson.topology` is modified in-place, so if you intend to use the GeoJSON input after creating a TopoJSON representation, clone the input first.
 
