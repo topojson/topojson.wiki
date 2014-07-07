@@ -57,6 +57,10 @@ Returns an array representing the set of neighboring objects for each object in 
 
 For a practical example, see the [world map](http://bl.ocks.org/mbostock/4180634) with topological coloring.
 
+<a name="presimplify" href="#wiki-presimplify">#</a> topojson.<b>presimplify</b>(<i>topojson</i>[, <i>triangleArea</i>])
+
+…
+
 ## Server API
 
 TopoJSON provides an extended API for use within Node.js that supports conversion from GeoJSON to TopoJSON. (You can also convert ESRI Shapefiles to TopoJSON by converting them to GeoJSON first, say by using [mbostock/shapefile](https://github.com/mbostock/shapefile) or ogr2ogr.) This is the same functionality that is supported by the [topojson command-line tool](Command-Line-Reference), but exposed programmatically for greater control. You can use the TopoJSON server API by running `npm install topojson` and then requiring the module:
