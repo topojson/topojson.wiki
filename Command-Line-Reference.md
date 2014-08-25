@@ -120,7 +120,7 @@ For CSV or TSV geometry input, each row represents a point feature. The names of
 
 * <i>-q, --quantization, --no-quantization</i> <font color="#777">maximum number of differentiable points along either dimension</font>
 
-Unlike GeoJSON, ESRI shapefiles, and other popular formats, TopoJSON uses quantized (fixed-point) coordinates by default, rather than floating-point coordinates. This means that you need to tell `topojson` how much precision to retain in the input geometry. The more precision you retain, the more accurate the encoded geometry, and the larger the file size. (See [Josh Livni’s post](http://porcupinealley.com/2013/feb/14/topojson/) for an example of error due to over-quantization.)
+Unlike GeoJSON, ESRI shapefiles, and other popular formats, TopoJSON uses quantized (fixed-point) coordinates by default, rather than floating-point coordinates. This means that you need to tell `topojson` how much precision to retain in the input geometry. The more precision you retain, the more accurate the encoded geometry, and the larger the file size. (See [Josh Livni’s post](http://www.porcupinealley.com/2014/08/topojson.html) for an example of error due to over-quantization.)
 
 To disable quantization, specify `--no-quantization`. This will result in significantly larger files, and may also produce messier topologies due to inaccuracies in non-topological inputs.
 
