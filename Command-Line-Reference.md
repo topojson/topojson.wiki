@@ -124,7 +124,7 @@ Unlike GeoJSON, ESRI shapefiles, and other popular formats, TopoJSON uses quanti
 
 To disable quantization, specify `--no-quantization`. This will result in significantly larger files, and may also produce messier topologies due to inaccuracies in non-topological inputs.
 
-If you are generating a small static map in the browser, the default quantization factor is 10,000 (`-q 1e4`) is probably sufficient. This means that there are a maximum of ten thousand differentiable values along each dimension. If you are generating a large high-resolution map, or if you want to allow the user to zoom in and see greater detail, you should increase the quantization factor by at least one or two orders of magnitude: `-q 1e5` or `-q 1e6`.
+If you are generating a small static map in the browser, the default quantization factor of 10,000 (`-q 1e4`) is probably sufficient. This means that there are a maximum of ten thousand differentiable values along each dimension. If you are generating a large high-resolution map, or if you want to allow the user to zoom in and see greater detail, you should increase the quantization factor by at least one or two orders of magnitude: `-q 1e5` or `-q 1e6`.
 
 When you run `topojson` on the command line, it will output the quantization precision in meters along *x* and *y*. For example:
 
