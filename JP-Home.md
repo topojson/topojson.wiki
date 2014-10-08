@@ -1,6 +1,6 @@
 [ [原文] ](https://github.com/mbostock/topojson/wiki)
 
-<a href="http://bl.ocks.org/4090870"><img src="/mbostock/topojson/wiki/example.png" width="960" height="500" alt="U.S. County mesh"></a>
+<a href="http://bl.ocks.org/4090870"><img src="/mbostock/topojson/wiki/example.png" width="960" alt="U.S. County mesh"></a>
 
 **TopoJSON** とは地理空間情報をエンコードするためのフォーマットである GeoJSON の拡張形式です。TopoJSON ファイル中のジオメトリは、個別に記述するのではなく *arcs* と呼ばれる共有ラインセグメントとしてまとめられています。[Matt Bloch’s MapShaper](http://www.cartogis.org/docs/proceedings/2006/bloch_harrower.pdf) や [Arc/Info Export format, .e00](http://indiemaps.com/blog/2009/02/e00parser-an-actionscript-3-parser-for-the-arcinfo-export-topological-gis-format/) と同様の手法です。TodoJSON は冗長性を排し、関連するジオメトリを一つのファイルに効率的に保管できます。たとえばカリフォルニア州とネバダ州が共有する境界線は一度しか記述されず、両方の州に重複することはありません。一つの TopoJSON ファイルに国や州など複数のフィーチャーコレクションを重複することなく格納できます。あるいは、一つの TopoJSON ファイルで、ポリゴン（フィル＝塗り用）と境界線（ストローク＝輪郭線用）の両方を、同じ arc メッシュを共有する二つのフィーチャーコレクションとして効率的に表現することが可能です。
 
