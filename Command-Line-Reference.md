@@ -226,7 +226,7 @@ topojson -o output.json --id-property +iso_n3 -- input.shp
 
 If the properties referenced by `--id-property` are null or undefined, they are omitted from the output geometry object. Thus, the generated objects may not have a defined ID if the input features did not have a property with the specified name.
 
-The `--id-property` argument can take multiple input property names to compute the ID. For example, if you want the ID be defined from either the input property "STATE" or "COUNTY", use `--id-property STATE,COUNTY`. However, if an input feature has both properties ("STATE" and "COUNTY") defined, the value of the last one ("COUNTY") wins.
+The `--id-property` argument can take multiple input property names to compute the ID. For example, if you want the ID be defined from either the input property "STATE" or "COUNTY", use `--id-property STATE,COUNTY`. If an input feature has both properties ("STATE" and "COUNTY") defined, the value of the first one ("STATE") wins. Note that this behavior is different from the `-p` option.
 
 (Note: it is not currently possible to generate an ID from properties whose name contains a comma, leading plus or equals sign.)
 
