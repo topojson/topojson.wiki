@@ -17,7 +17,7 @@ Lastly, encoding topology has numerous useful applications for maps and visualiz
 * [[Installation]]
 * [[Command-Line Reference]]
 * [[API Reference]]
-* [[Release Notes]]
+* [Release Notes](https://github.com/mbostock/topojson/releases)
 * [topojson on Stack Overflow](http://stackoverflow.com/questions/tagged/topojson)
 * [Let's Make a Map](http://bost.ocks.org/mike/map/)
 * [How To Infer Topology](http://bost.ocks.org/mike/topology/)
