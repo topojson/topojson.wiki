@@ -3,10 +3,10 @@ In this document, “TopoJSON” refers to the [serialization format](Specificat
 ## Usage
 
 ```text
-topojson [options] [input file …]
+topojson [options] -- [files …]
 ```
 
-Input files can be one or more of:
+The input files can be one or more of:
 
 * <i>.json</i> <font color="#777">GeoJSON or TopoJSON</font>
 * <i>.shp</i> <font color="#777">ESRI shapefile</font>
