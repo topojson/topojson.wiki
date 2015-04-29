@@ -1,1 +1,0 @@
-Service solahart 02171231659 - 082113812149 email sales@fikrimandirijaya.com website. www.fikrimandirijaya.com
