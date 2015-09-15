@@ -22,4 +22,4 @@ Lastly, encoding topology has numerous useful applications for maps and visualiz
 * [Let's Make a Map](http://bost.ocks.org/mike/map/)
 * [How To Infer Topology](http://bost.ocks.org/mike/topology/)
 * [25 minute SotM conference talk](http://vimeopro.com/openstreetmapus/state-of-the-map-us-2013/video/68099164), [PDF slides](http://www.somebits.com/~nelson/SotM-2013-TopoJSON.pdf)
-* [TopoJSON Map Generor](https://github.com/melalj/topojson-map-generator)
+* [TopoJSON Map Generator](https://github.com/melalj/topojson-map-generator)
