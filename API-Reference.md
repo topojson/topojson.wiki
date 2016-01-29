@@ -5,7 +5,7 @@ The reference implementation of TopoJSON provides two APIs.
 
 ## Client API
 
-The TopoJSON client API supports converting TopoJSON objects back into GeoJSON for use in a web browser. This functionality is provided by topojson.js, which you can obtain by downloading the [latest TopoJSON release](https://github.com/mbostock/topojson/releases/latest), or by installing `topojson` using npm or Bower. You can also download [topojson.js](https://d3js.org/topojson.v1.js) from [d3js.org](http://d3js.org), or include it in your page as follows:
+The TopoJSON client API supports converting TopoJSON objects back into GeoJSON for use in a web browser. This functionality is provided by topojson.js, which you can obtain by downloading the [latest TopoJSON release](https://github.com/mbostock/topojson/releases/latest), or by installing `topojson` using npm or Bower. You can also download [topojson.js](https://d3js.org/topojson.v1.js) from [d3js.org](http://d3js.org), or add it to your page as follows:
 
 ```html
 <script src="http://d3js.org/topojson.v1.min.js"></script>
