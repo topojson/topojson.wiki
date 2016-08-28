@@ -25,3 +25,4 @@ Welcome to the **TopoJSON gallery**. Feel free to add links to your work! If you
 * [Costa Rica Administrative Division] (http://bl.ocks.org/arce/9357998) - Armando Arce
 * [Swedish Municipality Circles] (http://bl.ocks.org/vienno/4280679f81d0006e3142) - Robin Linderborg
 * [Catalonia Maps](https://github.com/teslabs/cat-topojson) with detailed [explanation](http://teslabs.com/articles/topojson-catalonia/) - Gerard Marull-Paretas
+* [Map showing income by French municipality](https://jgaffuri.github.io/france2json/revenues_map.html), based on [france2json files](https://github.com/jgaffuri/france2json) - Julien Gaffuri
