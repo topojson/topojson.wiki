@@ -1,1 +1,1 @@
-Moved to [API Reference](API-Reference.md).
+Moved to [API Reference](API-Reference).
