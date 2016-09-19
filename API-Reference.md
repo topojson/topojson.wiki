@@ -5,13 +5,21 @@ The reference implementation of TopoJSON provides two APIs.
 
 ## Client API
 
-The TopoJSON client API supports converting TopoJSON objects back into GeoJSON for use in a web browser. This functionality is provided by topojson.js, which you can obtain by downloading the [latest TopoJSON release](https://github.com/mbostock/topojson/releases/latest), or by installing `topojson` using npm or Bower. You can also download [topojson.js](https://d3js.org/topojson.v1.js) from [d3js.org](http://d3js.org), or add it to your page as follows:
+The TopoJSON client API supports converting TopoJSON objects back into GeoJSON for use in a web browser. This functionality is provided by topojson.js, which you can obtain by downloading the [latest TopoJSON release](https://github.com/mbostock/topojson/releases/latest), or by installing `topojson` using npm. You can also download [topojson.js](https://d3js.org/topojson.v1.js) from [d3js.org](http://d3js.org), or add it to your page as follows:
 
 ```html
 <script src="http://d3js.org/topojson.v1.min.js"></script>
 ```
 
 This library exposes a single `topojson` object; the version is available as topojson.version per [semantic versioning](http://semver.org). The TopoJSON client API supports so-called “modern” browsers, which generally means everything except IE8 and below. 
+
+The TopoJSON client API is implemented using ES2015 modules. In compatible environments, you can import the client methods as a namespace, like so:
+
+```js
+import * as topojson from "topojson";
+```
+
+See [client.js](https://github.com/mbostock/topojson/blob/master/client.js) for a list of exported symbols. Note that there is no default export, so `import topojson from "topojson"` won’t work!
 
 <a name="feature" href="#wiki-feature">#</a> topojson.<b>feature</b>(<i>topology</i>, <i>object</i>)
 
@@ -63,7 +71,13 @@ For a practical example, see the [world map](http://bl.ocks.org/mbostock/4180634
 
 ## Server API
 
-TopoJSON provides an extended API for use within Node.js that supports conversion from GeoJSON to TopoJSON. (You can also convert ESRI Shapefiles to TopoJSON by converting them to GeoJSON first, say by using [mbostock/shapefile](https://github.com/mbostock/shapefile) or ogr2ogr.) This is the same functionality that is supported by the [topojson command-line tool](Command-Line-Reference), but exposed programmatically for greater control. You can use the TopoJSON server API by running `npm install topojson` and then requiring the module:
+TopoJSON provides an extended API for use within Node.js that supports conversion from GeoJSON to TopoJSON. (You can also convert ESRI Shapefiles to TopoJSON by converting them to GeoJSON first, say by using [mbostock/shapefile](https://github.com/mbostock/shapefile) or ogr2ogr.) This is the same functionality that is supported by the [topojson command-line tool](Command-Line-Reference), but exposed programmatically for greater control. You can install the TopoJSON server API by running:
+
+```
+npm install topojson
+```
+
+Then, to require:
 
 ```js
 var topojson = require("topojson");
