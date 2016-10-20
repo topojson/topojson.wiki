@@ -21,7 +21,7 @@ Welcome to the **TopoJSON gallery**. Feel free to add links to your work! If you
 * [U.S. States TopoJSON](http://bl.ocks.org/4090848)
 * [U.S. TopoJSON](http://bl.ocks.org/4108203)
 * [U.S. TopoJSON](http://bl.ocks.org/4136647) with outer glow
-* [U.S.: Pennsylvania counties](http://codewritingcow.com/d3-js/maps/americas/united-states/pennsylvania/) - Gary Pang
+* [U.S. Pennsylvania counties](http://codewritingcow.com/d3-js/maps/americas/united-states/pennsylvania/) - Gary Pang
 * [World Map](http://bl.ocks.org/4188334) with automatic map coloring - Jason Davies
 * [World Tour](http://bl.ocks.org/4183330) with animated projection transitions
 * [New York State counties linked to bar chart] (http://www.zevross.com/tech/d3/) - Zev Ross
