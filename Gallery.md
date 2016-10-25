@@ -25,6 +25,7 @@ Welcome to the **TopoJSON gallery**. Feel free to add links to your work! If you
 * [World Map](http://bl.ocks.org/4188334) with automatic map coloring - Jason Davies
 * [World Tour](http://bl.ocks.org/4183330) with animated projection transitions
 * [New York State counties linked to bar chart] (http://www.zevross.com/tech/d3/) - Zev Ross
+* [Afghanistan provinces](http://codewritingcow.com/d3-js/maps/asia/afghanistan/) - Gary Pang
 * [Costa Rica Administrative Division] (http://bl.ocks.org/arce/9357998) - Armando Arce
 * [Swedish Municipality Circles] (http://bl.ocks.org/vienno/4280679f81d0006e3142) - Robin Linderborg
 * [Catalonia Maps](https://github.com/teslabs/cat-topojson) with detailed [explanation](http://teslabs.com/articles/topojson-catalonia/) - Gerard Marull-Paretas
