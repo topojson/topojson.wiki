@@ -12,14 +12,12 @@ Lastly, encoding topology has numerous useful applications for maps and visualiz
 ## Resources
 
 * [[Introduction]]
-* [Specification](/topojson/topojson-specification/blob/master/README.md)
-* [Examples Gallery](/mbostock/topojson/wiki/Gallery)
-* [[Installation]]
-* [[Command-Line Reference]]
-* [[API Reference]]
-* [Release Notes](https://github.com/mbostock/topojson/releases)
+* [Specification](https://github.com/topojson/topojson-specification/blob/master/README.md)
+* [Examples Gallery](https://github.com/topojson/topojson/wiki/Gallery)
+* [API Reference](https://github.com/topojson/topojson/blob/master/README.md)
+* [Release Notes](https://github.com/topojson/topojson/releases)
 * [topojson on Stack Overflow](http://stackoverflow.com/questions/tagged/topojson)
-* [Let's Make a Map](http://bost.ocks.org/mike/map/)
-* [How To Infer Topology](http://bost.ocks.org/mike/topology/)
+* [Let’s Make a Map](https://bost.ocks.org/mike/map/)
+* [How To Infer Topology](https://bost.ocks.org/mike/topology/)
 * [25 minute SotM conference talk](https://vimeo.com/68099164), [PDF slides](http://www.somebits.com/~nelson/SotM-2013-TopoJSON.pdf)
 * [TopoJSON Map Generator](https://github.com/melalj/topojson-map-generator)
