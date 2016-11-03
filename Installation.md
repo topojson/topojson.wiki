@@ -1,1 +1,4 @@
-Moved to [API Reference](API-Reference).
+**This page has moved!**
+
+See the [TopoJSON 2.0 API Reference](https://github.com/topojson/topojson/blob/master/README.md).
+<br>See the [TopoJSON 1.x API Reference](https://github.com/topojson/topojson-1.x-api-reference/blob/master/API-Reference.md).
