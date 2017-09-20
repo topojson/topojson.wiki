@@ -4,7 +4,7 @@ TopoJSON is an extension of GeoJSON. TopoJSON introduces a new type, "Topology",
 
 ### Example
 
-Here is a complete TopoJSON file with a single polygon geometry object representing [Aruba](http://en.wikipedia.org/wiki/Aruba):
+Here is a complete TopoJSON file with a single polygon geometry object representing [Aruba](https://en.wikipedia.org/wiki/Aruba):
 
 ```js
 {
@@ -26,7 +26,7 @@ Here is a complete TopoJSON file with a single polygon geometry object represent
 }
 ```
 
-See the [topology test suite](/mbostock/topojson/blob/master/test/topology-test.js) for more examples.
+See the [topology test suite](https://github.com/topojson/topojson-server/blob/v3.0.0/test/topology-test.js) for more examples.
 
 ### Geometry Objects
 
