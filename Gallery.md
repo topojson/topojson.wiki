@@ -32,3 +32,4 @@ Welcome to the **TopoJSON gallery**. Feel free to add links to your work! If you
 * [Catalonia Maps](https://github.com/teslabs/cat-topojson) with detailed [explanation](http://teslabs.com/articles/topojson-catalonia/) - Gerard Marull-Paretas
 * [European statistical unit (NUTS)](https://github.com/jgaffuri/Nuts2json) - Julien Gaffuri
 * [Map showing income by French municipality](https://jgaffuri.github.io/france2json/revenues_map.html), based on [france2json files](https://github.com/jgaffuri/france2json) - Julien Gaffuri
+* [Map My Reps](http://mapmyreps.us), an interactive map view of the USA to display congresspersons from each state - Ted Lorts & Andrew Sass
