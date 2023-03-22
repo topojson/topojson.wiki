@@ -12,9 +12,6 @@ Welcome to the **TopoJSON gallery**. Feel free to add links to your work! If you
 * [Fuzzy Counties](http://bl.ocks.org/4206810)
 * [Swiss Cantons](http://bl.ocks.org/4207744)
 * [Swiss Maps](https://github.com/interactivethings/swiss-maps) - Jeremy Stucki
-* [Syria governorates and districts](http://codewritingcow.com/d3-js/maps/middle-east/syria/) - Gary Pang
-* [Iraq provinces](http://codewritingcow.com/d3-js/maps/middle-east/iraq/) - Gary Pang
-* [North Korea](http://codewritingcow.com/d3-js/maps/asia/north-korea/) - Gary Pang
 * [U.S. Atlas 1:1,000,000 scale](https://github.com/mbostock/us-atlas) - from the National Atlas
 * [U.S. Counties Mesh](http://bl.ocks.org/4090870)
 * [U.S. Counties TopoJSON](http://bl.ocks.org/4122298)
@@ -22,11 +19,8 @@ Welcome to the **TopoJSON gallery**. Feel free to add links to your work! If you
 * [U.S. States TopoJSON](http://bl.ocks.org/4090848)
 * [U.S. TopoJSON](http://bl.ocks.org/4108203)
 * [U.S. TopoJSON](http://bl.ocks.org/4136647) with outer glow
-* [U.S. Pennsylvania counties](http://codewritingcow.com/d3-js/maps/americas/united-states/pennsylvania/) - Gary Pang
 * [World Map](http://bl.ocks.org/4188334) with automatic map coloring - Jason Davies
 * [World Tour](http://bl.ocks.org/4183330) with animated projection transitions
-* [New York State counties linked to bar chart] (http://www.zevross.com/tech/d3/) - Zev Ross
-* [Afghanistan provinces](http://codewritingcow.com/d3-js/maps/asia/afghanistan/) - Gary Pang
 * [Costa Rica Administrative Division] (http://bl.ocks.org/arce/9357998) - Armando Arce
 * [Swedish Municipality Circles] (http://bl.ocks.org/vienno/4280679f81d0006e3142) - Robin Linderborg
 * [Catalonia Maps](https://github.com/teslabs/cat-topojson) with detailed [explanation](http://teslabs.com/articles/topojson-catalonia/) - Gerard Marull-Paretas
